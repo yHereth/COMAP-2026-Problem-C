@@ -1,6 +1,6 @@
 # 2026 MCM Problem C — Data With the Stars
 
-An R-based mathematical modeling project for the 2026 Mathematical Contest in Modeling (MCM), Problem C, by Team 2629894. The project estimates unobserved audience vote shares in *Dancing with the Stars* and examines how rank-based and percentage-based voting systems affect weekly elimination outcomes.
+An R-based mathematical modeling project for the 2026 Mathematical Contest in Modeling (MCM), Problem C, by Team 2629894. The project estimates unobserved audience vote shares in *Dancing with the Stars* and examines how rank-based and percentage-based voting systems affect weekly elimination outcomes. I lead the team to answer the first tasks: estimating fan votes and analysis of two methods. My team won an Honorable mention and was ranked 7th out of the the 72 teams from United States competing in 2026 for problem C. 
 
 **[Read the competition report](report/COMAP_2026_Problem_C_Report.pdf)** · [Problem statement](docs/competition/2026_MCM_Problem_C.pdf) · [Data notes](data/README.md) · [Reproducibility notes](docs/reproducibility.md)
 
