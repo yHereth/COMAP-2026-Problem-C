@@ -53,6 +53,7 @@ These are **in-sample consistency measures**: the estimation procedure uses actu
 │   └── season_rank/            # 34 original PNGs
 ├── report/                     # Original PDF and editable DOCX copy
 ├── results/
+│   ├── Competition Results/   # Contest's results
 │   ├── predictions/           # EM fan estimates
 │   ├── weekly_diagnostics/
 │   ├── em_metrics/
