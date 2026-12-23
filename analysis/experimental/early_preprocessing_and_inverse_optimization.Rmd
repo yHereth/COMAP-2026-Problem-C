@@ -1,0 +1,869 @@
+---
+title: "Untitled"
+author: "Yash R"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r} 
+library(tidyverse)
+library(janitor)
+
+df <- read_csv("Problem C.csv") %>%
+  clean_names()
+
+# OPTIONAL: quickly verify what your week columns look like
+# print(names(df))
+
+df_weekly <- df %>%
+  pivot_longer(
+    cols = matches("^x?(1[0-1]|[1-9])_"),   # <-- key fix: allow optional leading "x"
+    names_to = c("Week", "metric"),
+    names_pattern = "^x?(1[0-1]|[1-9])_(.*)$",
+    values_to = "value"
+  ) %>%
+  mutate(Week = as.integer(Week)) %>%
+  pivot_wider(
+    names_from = metric,
+    values_from = value
+  )
+
+write_csv(df_weekly, "problem_c_team_week.csv")
+
+
+
+
+```
+
+```{r}
+library(dplyr)
+
+df <- read.csv("mmc2.csv")
+df <- df %>%
+  group_by(season, week_number) %>%
+  mutate(
+    JS_prct_elim_pred2 = as.integer(
+      JS_weekly_percentage_points == min(
+        JS_weekly_percentage_points[JS_weekly_percentage_points > 0], 
+        na.rm = TRUE) & week_number != season_duration
+    ),
+    JS_prct_elim_pred = as.integer(
+      JS_weekly_percentage_points == min(JS_weekly_percentage_points, na.rm = TRUE)
+    ),
+    smallest_JS_rank = as.integer(
+      JS_weekly_rank == max(JS_weekly_rank, na.rm = TRUE)
+    ),
+    actual_prediction = ifelse(
+      week_eliminated == week_number & week_number != season_duration,
+      1,
+      0
+    )
+  )
+View(df)
+write.csv(df,"mmc4.csv")
+
+```
+
+#data clean up from deep
+```{r}
+library(dplyr)
+
+# Read the mmc4.csv file
+mmc4_df <- read.csv("mmc5.csv")
+
+# Process the dataframe
+mmc4_df <- mmc4_df %>%
+  group_by(season, week_number) %>%
+  mutate(
+    # Check if ANY prediction matches elimination in this week group
+    prct_pred_correct_week = as.integer(
+      any(JS_prct_elim_pred == 1 & elim_this_week == 1, na.rm = TRUE)
+    ),
+    rank_pred_correct_week = as.integer(
+      any(JS_rank_elim_pred == 1 & elim_this_week == 1, na.rm = TRUE)
+    )
+  ) %>%
+  ungroup()
+week_summary <- mmc4_df %>%
+  distinct(season, week_number, prct_pred_correct_week, rank_pred_correct_week) %>%
+  summarise(
+    total_weeks = n(),
+    weeks_prct_correct = sum(prct_pred_correct_week == 1, na.rm = TRUE),
+    weeks_rank_correct = sum(rank_pred_correct_week == 1, na.rm = TRUE),
+    prct_accuracy = mean(prct_pred_correct_week == 1, na.rm = TRUE) * 100,
+    rank_accuracy = mean(rank_pred_correct_week == 1, na.rm = TRUE) * 100
+  )
+print(week_summary)
+
+View(mmc4_df)
+write.csv(mmc4_df,"mmc5.csv")
+```
+
+#some baesyian nonsense from deepseek
+```{r}
+# Load required packages
+#library(rstan)
+library(dplyr)
+library(tidyr)
+
+data <- read.csv("mmc5.csv")
+View(data)
+# Template 1: Bayesian Imputation for Fan Scores
+# Assuming we're imputing missing fan_scores
+
+bayesian_imputation_template <- function(data) {
+  # Step 1: Create a placeholder for fan_score (all missing initially)
+  # We'll create a synthetic example since you don't have actual fan_score
+  
+  # Create a dataframe with predictors
+  model_data <- data %>%
+    mutate(
+      # Example: Create some predictors that might correlate with fan score
+      fan_score_placeholder = NA_real_,  # This is what we want to impute
+      judges_score_scaled = scale(JS_weekly_percentage_points),
+      week_scaled = scale(week_number),
+      # Add more predictors based on what might correlate with popularity
+      industry_factor = as.numeric(factor(celebrity_industry)),
+      age_scaled = scale(celebrity_age_during_season),
+      country_factor=as.numeric(celebrity_homecountry_region)
+    )
+  
+   #Step 2: If we had SOME fan_score data, we could use:
+#   fit <- stan_glm(
+ #    fan_score ~ JS_weekly_percentage_points + week_number + celebrity_industry,
+#     data = model_data_with_some_fan_scores,
+ #    family = gaussian(),
+  #   prior = normal(0, 2),
+   #  prior_intercept = normal(0, 5)
+   #)
+  
+  # Step 3: Instead, let's create a simple hierarchical model
+  # This assumes teams have consistent fan support
+  
+  cat("Bayesian Imputation Template\n")
+  cat("=============================\n")
+  cat("This template would require:\n")
+  cat("1. Some actual fan_score data to train the model\n")
+  cat("2. Clear priors about how fan_score relates to other variables\n")
+  cat("3. Specification of which variables predict fan popularity\n\n")
+  
+  return(model_data)
+}
+
+# Usage:
+prepared_data <- bayesian_imputation_template(data)
+
+```
+
+#
+
+# deep seek
+```{r}
+# Load required packages
+library(dplyr)
+library(tidyr)
+#library(purrr)
+
+# First, let's structure your data properly
+data <- read.csv("mmc5.csv")
+prepare_data <- function(data) {
+  # Ensure correct types
+  prepared <- data %>%
+    mutate(
+      judges_lowest = ifelse(JS_weekly_rank == max(JS_weekly_rank), 1, 0),
+      # Create week-specific elimination indicator
+      #was_eliminated = ifelse(eliminated_which_week == week_number, 1, 0),
+      
+      # Judges prediction accuracy (you already have this)
+      # judges_correct = prediction_accuracy == 1,
+      
+      # Create factors for categorical variables
+      industry = as.factor(celebrity_industry),
+      region = as.factor(celebrity_homecountry_region),
+      state = as.factor(celebrity_homestate),
+      
+      # Standardize numeric variables
+      age_scaled = scale(celebrity_age_during_season),
+      judges_prct_scaled = scale(JS_weekly_percentage_points),
+      judges_rank_scaled = scale(JS_weekly_rank),
+      week_scaled = scale(week_number)
+    ) %>%
+    arrange(season, week_number, celebrity_name)
+  
+  cat("Data Preparation Summary:\n")
+  cat("=======================\n")
+  cat(sprintf("Total observations: %d\n", nrow(prepared)))
+  cat(sprintf("Total seasons: %d\n", length(unique(prepared$season))))
+  cat(sprintf("Judges prediction accuracy: %.1f%%\n", 
+              mean(prepared$prct_pred_correct_week) * 100))
+  cat("\nTeam Characteristics:\n")
+  cat(sprintf("Industries: %d unique\n", length(unique(prepared$celebrity_industry))))
+  cat(sprintf("Regions: %d unique\n", length(unique(prepared$celebrity_homecountry_region))))
+  
+  return(prepared)
+}
+
+# Usage:
+data_prepared <- prepare_data(data)
+```
+
+#deep seek fan estimation
+```{r}
+two_part_fan_estimation <- function(data) {
+  # This is the simplest approach to start with
+  
+  # Part 1: Separate pattern vs anomaly weeks
+  data <- data %>%
+    group_by(season, week_number) %>%
+    mutate(
+      # Determine if judges predicted correctly this week
+      week_type = ifelse(prct_pred_correct_week, "pattern", "anomaly"),
+      
+    ) %>%
+    ungroup()
+  
+  cat("Week Type Distribution:\n")
+  cat("======================\n")
+  week_summary <- data %>%
+    group_by(season, week_number) %>%
+    summarize(type = first(week_type)) %>%
+    ungroup()
+  
+  cat(table(week_summary$type), "\n")
+  cat(sprintf("Pattern: %.1f%%, Anomaly: %.1f%%\n",
+              mean(week_summary$type == "pattern") * 100,
+              mean(week_summary$type == "anomaly") * 100))
+  
+  # Part 2: Estimate fan scores differently for each type
+  
+  # For PATTERN weeks: judges were right
+  pattern_data <- data %>% filter(week_type == "pattern")
+  
+  # Simple assumption: fan scores correlate with judge scores
+  # But we need to ensure eliminated team has lowest TOTAL
+  pattern_data <- pattern_data %>%
+    group_by(season, week_number) %>%
+    mutate(
+      # Base fan score proportional to judge score
+      fan_base = JS_weekly_percentage_points * runif(1, 0.7, 1.3),  # Random multiplier
+      
+      # Adjust to ensure elimination works
+      eliminated_team = which.max(elim_this_week),
+      judges_min_team = which.max(judges_lowest),
+      
+      # If they're the same (pattern week), easy
+      fan_score_est = ifelse(row_number() == eliminated_team,
+                             fan_base * 0.01,  # Slightly lower for eliminated
+                             #previously was 0.8
+                             fan_base)
+    ) %>%
+    ungroup()
+  
+  # For ANOMALY weeks: judges were wrong
+  anomaly_data <- data %>% filter(week_type == "anomaly")
+  
+  anomaly_data <- anomaly_data %>%
+    group_by(season, week_number) %>%
+    mutate(
+      eliminated_team = which.max(elim_this_week),
+      judges_min_team = which.max(judges_lowest),
+      
+      # Need fan scores to flip the outcome
+      fan_score_est = case_when(
+        # Eliminated team gets fan boost to overcome possible judge deficit
+        elim_this_week == 1 ~ JS_weekly_percentage_points * 4, #was 1.5
+        
+        # Team with lowest judge score gets fan penalty
+        judges_lowest == 1 ~ JS_weekly_percentage_points * 0.5,
+        
+        # Others get moderate fan scores
+        TRUE ~ JS_weekly_percentage_points * 1.0
+      )
+    ) %>%
+    ungroup()
+  
+  # Combine results
+  result <- bind_rows(pattern_data, anomaly_data) %>%
+    arrange(season, week_number, celebrity_name) %>%
+    select(season, week_number, celebrity_name, celebrity_industry, celebrity_age_during_season,placement,
+           JS_weekly_percentage_points, fan_score_est, elim_this_week, JS_prct_elim_pred,
+           week_type)
+  
+  # Verify the model
+  result <- result %>%
+    group_by(season, week_number) %>%
+    mutate(
+      total_score = JS_weekly_percentage_points + fan_score_est,
+      model_pred_elim = ifelse(total_score == min(total_score), 1, 0),
+      model_correct = model_pred_elim == elim_this_week
+    ) %>%
+    ungroup()
+  
+  cat("\nModel Performance:\n")
+  cat("==================\n")
+  cat(sprintf("Overall accuracy: %.1f%%\n", mean(result$model_correct) * 100))
+  
+  # Check by week type
+  accuracy_by_type <- result %>%
+    group_by(week_type) %>%
+    summarize(accuracy = mean(model_correct) * 100)
+  
+  print(accuracy_by_type)
+  
+  return(result)
+}
+
+# Usage:
+fan_scores <- two_part_fan_estimation(data_prepared)
+```
+
+
+
+#fan estimation gpt data clean
+```{r}
+library(dplyr)
+library(tidyr)
+
+data <- read.csv("mmc5.csv")
+clamp01 <- function(x, lo = 0, hi = 100) pmin(hi, pmax(lo, x))
+
+prepare_data <- function(data) {
+  data %>%
+    mutate(
+      season = as.integer(season),
+      week_number = as.integer(week_number),
+      celebrity_name = as.character(celebrity_name),
+
+      JS_weekly_percentage_points = as.numeric(JS_weekly_percentage_points),
+      JS_weekly_rank = as.integer(JS_weekly_rank),
+
+      elim_this_week = as.integer(elim_this_week),
+      prct_pred_correct_week = as.integer(prct_pred_correct_week),
+
+      # if you already have judges_lowest, keep it; otherwise compute it within season-week
+      judges_lowest = if ("judges_lowest" %in% names(.)) judges_lowest else NA_integer_
+    ) %>%
+    group_by(season, week_number) %>%
+    mutate(
+      judges_lowest = ifelse(
+        is.na(judges_lowest),
+        ifelse(JS_weekly_rank == max(JS_weekly_rank, na.rm = TRUE), 1L, 0L),
+        judges_lowest
+      )
+    ) %>%
+    ungroup() %>%
+    arrange(season, week_number, celebrity_name)
+}
+
+# Stable per-team fan baseline (0-100) using season-average judge % as proxy for "fan consistency"
+add_fan_baseline <- function(data) {
+  team_base <- data %>%
+    group_by(season, celebrity_name) %>%
+    summarize(
+      js_mean = mean(JS_weekly_percentage_points, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    group_by(season) %>%
+    mutate(
+      # rescale within season to 0-100 (stable, deterministic)
+      fan_base = if (max(js_mean, na.rm=TRUE) == min(js_mean, na.rm=TRUE)) {
+        50
+      } else {
+        100 * (js_mean - min(js_mean, na.rm=TRUE)) / (max(js_mean, na.rm=TRUE) - min(js_mean, na.rm=TRUE))
+      }
+    ) %>%
+    ungroup() %>%
+    select(season, celebrity_name, fan_base)
+
+  data %>%
+    left_join(team_base, by = c("season", "celebrity_name")) %>%
+    mutate(fan_base = clamp01(fan_base))
+}
+
+```
+
+#fan estimation gpt Method A
+```{r}
+estimate_fan_scores_by_score_rule <- function(data, margin = 0.01) {
+  data %>%
+    mutate(
+      week_type = ifelse(prct_pred_correct_week == 1, "pattern", "anomaly"),
+      fan_score_est = fan_base,              # start from stable baseline
+      fan_exception = FALSE
+    ) %>%
+    group_by(season, week_number) %>%
+    group_modify(function(df, key) {
+      # sanity: exactly one eliminated row (if not, we still proceed but flag)
+      elim_idx <- which(df$elim_this_week == 1)
+      if (length(elim_idx) != 1) {
+        df$fan_exception <- TRUE
+        return(df)
+      }
+
+      # compute totals with baseline fan
+      total0 <- df$JS_weekly_percentage_points + df$fan_score_est
+      min_other_total <- min(total0[-elim_idx], na.rm = TRUE)
+
+      # if eliminated already lowest, no change
+      if (total0[elim_idx] <= min_other_total) return(df)
+
+      # Step 1: lower eliminated fan score as much as needed (prefer staying within 0-100)
+      needed_elim_fan <- (min_other_total - margin) - df$JS_weekly_percentage_points[elim_idx]
+
+      # try within bounds first
+      new_elim_fan <- clamp01(needed_elim_fan)
+
+      df$fan_score_est[elim_idx] <- new_elim_fan
+
+      # re-check
+      total1 <- df$JS_weekly_percentage_points + df$fan_score_est
+      min_total1 <- min(total1, na.rm = TRUE)
+
+      if (which.min(total1) == elim_idx) return(df)
+
+      # Step 2: if still not lowest due to 0-bound, raise everyone else (up to 100) as needed
+      # to make eliminated lowest without breaking 0-100 (if possible)
+      # We want: min(other totals) > eliminated_total
+      elim_total <- total1[elim_idx]
+      target_min_other <- elim_total + margin
+
+      other_idx <- setdiff(seq_len(nrow(df)), elim_idx)
+      other_totals <- total1[other_idx]
+      shortfall <- target_min_other - other_totals
+
+      if (any(shortfall > 0, na.rm = TRUE)) {
+        # increase fan scores for those below target (capped at 100)
+        df$fan_score_est[other_idx] <- clamp01(df$fan_score_est[other_idx] + pmax(0, shortfall))
+      }
+
+      total2 <- df$JS_weekly_percentage_points + df$fan_score_est
+      if (which.min(total2) == elim_idx) return(df)
+
+      # Step 3: if still impossible under 0-100, allow an exception (go below 0)
+      df$fan_score_est[elim_idx] <- needed_elim_fan
+      df$fan_exception <- TRUE
+      df
+    }) %>%
+    ungroup() %>%
+    group_by(season, week_number) %>%
+    mutate(
+      total_score = JS_weekly_percentage_points + fan_score_est,
+      model_pred_elim = as.integer(total_score == min(total_score, na.rm = TRUE)),
+      model_correct = (model_pred_elim == elim_this_week)
+    ) %>%
+    ungroup()
+}
+
+```
+
+#fan estimation gpt Method B
+```{r}
+estimate_fan_scores_by_rank_rule <- function(data) {
+  data %>%
+    mutate(
+      week_type = ifelse(prct_pred_correct_week == 1, "pattern", "anomaly"),
+      fan_score_est = fan_base,
+      fan_exception = FALSE
+    ) %>%
+    group_by(season, week_number) %>%
+    group_modify(function(df, key) {
+      elim_idx <- which(df$elim_this_week == 1)
+      if (length(elim_idx) != 1) {
+        df$fan_exception <- TRUE
+        return(df)
+      }
+
+      # helper to compute ranks and whether elimination matches rule
+      check_ok <- function(d) {
+        # fan_rank: 1 = best (highest fan score)
+        d$fan_rank <- dense_rank(desc(d$fan_score_est))
+        d$combined_rank <- d$JS_weekly_rank + d$fan_rank
+
+        worst_combined <- max(d$combined_rank, na.rm = TRUE)
+        worst_idx <- which(d$combined_rank == worst_combined)
+
+        if (length(worst_idx) == 1) {
+          return(list(ok = (worst_idx == elim_idx), d = d))
+        } else {
+          # tie-breaker: among tied worst combined, lowest fan_score eliminated
+          tie_min_fan_idx <- worst_idx[which.min(d$fan_score_est[worst_idx])]
+          return(list(ok = (tie_min_fan_idx == elim_idx), d = d))
+        }
+      }
+
+      # first check with baseline
+      out <- check_ok(df)
+      if (out$ok) return(out$d)
+
+      # Step 1: push eliminated fan score down to 0, others up to 100 (extreme but bounded)
+      df$fan_score_est[elim_idx] <- 0
+      df$fan_score_est[-elim_idx] <- 100
+
+      out <- check_ok(df)
+      if (out$ok) return(out$d)
+
+      # If still not possible with bounded ranks, flag exception (cannot make elim worst combined rank)
+      df$fan_exception <- TRUE
+      out$d$fan_exception <- TRUE
+      out$d
+    }) %>%
+    ungroup() %>%
+    group_by(season, week_number) %>%
+    mutate(
+      # recompute for reporting
+      fan_rank = dense_rank(desc(fan_score_est)),
+      combined_rank = JS_weekly_rank + fan_rank,
+
+      worst_combined = max(combined_rank, na.rm = TRUE),
+      # predicted eliminated under the rule with tie-breaker
+      model_pred_elim = {
+        worst_idx <- which(combined_rank == worst_combined)
+        if (length(worst_idx) == 1) {
+          as.integer(row_number() == worst_idx)
+        } else {
+          tie_min_fan_idx <- worst_idx[which.min(fan_score_est[worst_idx])]
+          as.integer(row_number() == tie_min_fan_idx)
+        }
+      },
+      model_correct = (model_pred_elim == elim_this_week)
+    ) %>%
+    ungroup()
+}
+
+```
+
+#fan estimation gpt Results
+```{r}
+data <- read.csv("mmc5.csv")
+
+data_prepared <- data %>%
+  prepare_data() %>%
+  add_fan_baseline()
+
+# A) score-rule fan scores
+res_score <- estimate_fan_scores_by_score_rule(data_prepared)
+
+cat("\nSCORE rule accuracy:", mean(res_score$model_correct, na.rm=TRUE) * 100, "%\n")
+cat("Weeks with exceptions (score):", sum(res_score$fan_exception, na.rm=TRUE), "rows\n")
+
+# B) rank-rule fan scores
+res_rank <- estimate_fan_scores_by_rank_rule(data_prepared)
+
+cat("\nRANK rule accuracy:", mean(res_rank$model_correct, na.rm=TRUE) * 100, "%\n")
+cat("Weeks with exceptions (rank):", sum(res_rank$fan_exception, na.rm=TRUE), "rows\n")
+
+```
+```{r}
+res_score %>%
+  select(
+    season,
+    week_number,
+    celebrity_name,
+    JS_weekly_percentage_points,
+    fan_score_est,
+    total_score,
+    elim_this_week,
+    model_correct
+  ) %>%
+  arrange(season, week_number, total_score)
+
+res_rank %>%
+  select(
+    season,
+    week_number,
+    celebrity_name,
+    JS_weekly_rank,
+    fan_score_est,
+    fan_rank,
+    combined_rank,
+    elim_this_week,
+    model_correct
+  ) %>%
+  arrange(season, week_number, combined_rank)
+
+View(res_score)
+View(res_rank)
+write.csv(res_rank,"mmc-Type B.csv")
+
+write.csv(res_score,"mmc-Type A.csv")
+```
+
+
+# fan estimation with constraints, did not work sadly :
+```{r}
+# ============================================================
+# Fan-score estimation + join back to mmc5 + accuracy checks
+# (Simple, fast: team baseline + week effect; fan_score in 0-100)
+# ============================================================
+
+library(dplyr)
+library(purrr)
+library(tibble)
+
+# -----------------------------
+# Helper: predict eliminated set
+# -----------------------------
+predict_elims <- function(df_week, method = c("score", "rank")) {
+  method <- match.arg(method)
+
+  k <- sum(df_week$elim_this_week == 1, na.rm = TRUE)
+  if (k == 0) return(character(0))
+
+  if (method == "score") {
+    # Lowest total score, tie-break by lowest fan score
+    df_week %>%
+      arrange(total_score_est, fan_score_est) %>%
+      slice_head(n = k) %>%
+      pull(celebrity_name)
+  } else {
+    # Highest total rank (worst), tie-break by lowest fan score
+    df_week %>%
+      arrange(desc(total_rank_est), fan_score_est) %>%
+      slice_head(n = k) %>%
+      pull(celebrity_name)
+  }
+}
+
+# ---------------------------------------------------
+# Core: estimate fan scores for ONE season
+# Fan(team,week) = 100 * logistic(alpha_team + beta_week)
+# Constraints: eliminated teams should be among lowest total score
+# ---------------------------------------------------
+estimate_fans_one_season <- function(data, season_num,
+                                     penalty_weight = 1000,
+                                     lambda_ridge = 1e-6,
+                                     lambda_week_smooth = 1e-4,
+                                     maxit = 500) {
+  # Season slice
+  season_df <- data %>%
+    filter(season == season_num) %>%
+    arrange(celebrity_name, week_number)
+
+  teams <- sort(unique(season_df$celebrity_name))
+  weeks <- sort(unique(season_df$week_number))
+
+  nT <- length(teams)
+  nW <- length(weeks)
+
+  team_index <- setNames(seq_along(teams), teams)
+  week_index <- setNames(seq_along(weeks), as.character(weeks))
+
+  # Active rows: only weeks up to elimination
+  active_df <- season_df %>%
+    filter(week_number <= week_eliminated) %>%
+    select(
+      celebrity_name, week_number,
+      JS_weekly_percentage_points,
+      elim_this_week
+    )
+
+  # Collapse duplicates safely (one row per team-week)
+  active_df <- active_df %>%
+    group_by(celebrity_name, week_number) %>%
+    summarise(
+      judge = first(JS_weekly_percentage_points),
+      elim  = max(elim_this_week, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  # Matrices
+  judge_mat  <- matrix(NA_real_, nT, nW)
+  elim_mat   <- matrix(0L,       nT, nW)
+  active_mat <- matrix(FALSE,    nT, nW)
+
+  for (i in seq_len(nrow(active_df))) {
+    t <- team_index[active_df$celebrity_name[i]]
+    w <- week_index[as.character(active_df$week_number[i])]
+    judge_mat[t, w]  <- active_df$judge[i]
+    elim_mat[t, w]   <- active_df$elim[i]
+    active_mat[t, w] <- TRUE
+  }
+
+  # Objective: params = alpha_team (nT) + beta_week (nW)
+  objective <- function(par) {
+    alpha <- par[1:nT]
+    beta  <- par[(nT + 1):(nT + nW)]
+
+    fan <- outer(alpha, beta, function(a, b) 100 * plogis(a + b))
+    total <- judge_mat + fan
+
+    penalty <- 0
+
+    # Elimination constraints per week:
+    # eliminated must be <= all survivors in total score (soft penalties)
+    for (w in seq_len(nW)) {
+      elim_teams <- which(elim_mat[, w] == 1)
+      if (length(elim_teams) == 0) next
+
+      participants <- which(active_mat[, w] & !is.na(judge_mat[, w]))
+      if (length(participants) == 0) next
+
+      survivors <- setdiff(participants, elim_teams)
+
+      for (e in elim_teams) {
+        for (s in survivors) {
+          diff <- total[e, w] - total[s, w]
+          penalty <- penalty + max(0, diff)
+        }
+      }
+    }
+
+    # Regularize: keep params modest + week effects smooth
+    ridge  <- sum(alpha^2) + sum(beta^2)
+    smooth <- if (nW >= 2) sum(diff(beta)^2) else 0
+
+    penalty_weight * penalty + lambda_ridge * ridge + lambda_week_smooth * smooth
+
+  }
+
+  init <- c(rep(0, nT), rep(0, nW))
+
+  cat(sprintf("Season %d: optimizing %d team + %d week params...\n", season_num, nT, nW))
+
+  fit <- optim(
+    init, objective,
+    method = "L-BFGS-B",
+    control = list(maxit = maxit)
+  )
+
+  alpha_hat <- fit$par[1:nT]
+  beta_hat  <- fit$par[(nT + 1):(nT + nW)]
+  fan_hat   <- outer(alpha_hat, beta_hat, function(a, b) 100 * plogis(a + b))
+
+  # Output long form for this season (all team-weeks)
+  out <- expand.grid(
+    season = season_num,
+    celebrity_name = teams,
+    week_number = weeks
+  ) %>%
+    arrange(celebrity_name, week_number) %>%
+    mutate(
+      fan_score_est   = as.vector(fan_hat),
+      judge_score     = as.vector(judge_mat),
+      total_score_est = fan_score_est + judge_score
+    )
+
+  out
+}
+
+# ============================================================
+# MAIN PIPELINE
+# ============================================================
+
+# 1) Load
+mmc5 <- read.csv("mmc5.csv")
+if (max(mmc5$JS_weekly_percentage_points, na.rm = TRUE) <= 1.5) {
+  mmc5$JS_weekly_percentage_points <- 100 * mmc5$JS_weekly_percentage_points
+}
+
+# Safety: ensure elim_this_week exists (your file uses this)
+# If your column is named team_was_elim_this_week instead, uncomment next line:
+# mmc5 <- mmc5 %>% mutate(elim_this_week = team_was_elim_this_week)
+
+# 2) Estimate for all seasons
+all_seasons <- sort(unique(mmc5$season))
+fan_all <- map_dfr(all_seasons, ~ estimate_fans_one_season(mmc5, .x))
+
+# 3) Join estimates back
+mmc5_with_fans <- mmc5 %>%
+  left_join(
+    fan_all %>%
+      select(season, celebrity_name, week_number, fan_score_est, total_score_est),
+    by = c("season", "celebrity_name", "week_number")
+  )
+
+# 4) Carry-forward fan_score after elimination (your Q1=C)
+#    week_eliminated = week when eliminated; after that, keep last active week’s fan score
+mmc5_with_fans <- mmc5_with_fans %>%
+  group_by(season, celebrity_name) %>%
+  arrange(week_number, .by_group = TRUE) %>%
+  mutate(
+    last_active_fan = fan_score_est[week_number == week_eliminated][1],
+    fan_score_est = if_else(week_number > week_eliminated, last_active_fan, fan_score_est),
+    total_score_est = JS_weekly_percentage_points + fan_score_est
+  ) %>%
+  ungroup() %>%
+  select(-last_active_fan)
+
+# 5) Compute fan rank and total rank (your rule A: JS_rank + fan_rank)
+mmc5_with_fans <- mmc5_with_fans %>%
+  group_by(season, week_number) %>%
+  mutate(
+    fan_rank_est   = rank(-fan_score_est, ties.method = "min"),
+    total_rank_est = JS_weekly_rank + fan_rank_est
+  ) %>%
+  ungroup()
+
+# 6) Evaluate elimination prediction (score-based and rank-based)
+# -----------------------------
+# Check elimination prediction (robust replacement)
+# -----------------------------
+elim_check <- mmc5_with_fans %>%
+  group_by(season, week_number) %>%
+  group_modify(~{
+    df_week <- .x
+
+    k_elim <- sum(df_week$elim_this_week == 1, na.rm = TRUE)
+    actual <- sort(df_week$celebrity_name[df_week$elim_this_week == 1])
+
+    pred_score <- sort(predict_elims(df_week, "score"))
+    pred_rank  <- sort(predict_elims(df_week, "rank"))
+
+    tibble(
+      k_elim = k_elim,
+      actual = list(actual),
+      pred_score = list(pred_score),
+      pred_rank  = list(pred_rank),
+      score_match = identical(actual, pred_score),
+      rank_match  = identical(actual, pred_rank)
+    )
+  }) %>%
+  ungroup()
+
+
+summary_by_season <- elim_check %>%
+  group_by(season) %>%
+  summarise(
+    weeks_with_elim = sum(k_elim > 0),
+    score_accuracy  = mean(score_match[k_elim > 0]),
+    rank_accuracy   = mean(rank_match[k_elim > 0]),
+    .groups = "drop"
+  )
+
+print(summary_by_season)
+
+# 7) Quick view: first rows with estimates
+print(
+  mmc5_with_fans %>%
+    select(season, week_number, celebrity_name,
+           JS_weekly_percentage_points, fan_score_est, total_score_est,
+           JS_weekly_rank, fan_rank_est, total_rank_est,
+           elim_this_week) %>%
+    arrange(season, week_number, total_score_est) %>%
+    head(25)
+)
+
+# 8) Save CSV
+write.csv(mmc5_with_fans, "mmc5_with_est777imated_fan_scores.csv", row.names = FALSE)
+
+cat("Saved: mmc5_with_estimated_fan_scores.csv\n")
+overall <- elim_check %>%
+  summarise(
+    weeks_with_elim = sum(k_elim > 0),
+    score_exact_accuracy = mean(score_match[k_elim > 0]),
+    rank_exact_accuracy  = mean(rank_match[k_elim > 0])
+  )
+
+print(overall)
+
+
+```
+
+
+
+
+
+
+
+
+

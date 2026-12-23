@@ -1,0 +1,1205 @@
+---
+title: "EM-style fan vote estimation"
+author: "Yash R"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+Run this notebook from the repository root (see the README for the launcher).
+Published output snapshots are in `results/` and `figures/`; this notebook
+writes regenerated files in `runs/em/` so the snapshots remain unchanged.
+
+```{r repository-setup}
+if (!file.exists("data/processed/mmc5.csv")) {
+  stop("Run from the repository root; data/processed/mmc5.csv was not found.")
+}
+dir.create("runs/em/predictions", recursive = TRUE, showWarnings = FALSE)
+dir.create("runs/em/weekly_diagnostics", recursive = TRUE, showWarnings = FALSE)
+```
+
+
+
+# Functions Definations
+```{r Functions Definations}
+# EM-style estimation of weekly fan vote shares (0-1) and points (0-100)
+# Two separate models:
+#   (1) SCORE model: elimination depends on combined percentage points
+#   (2) RANK model : elimination depends on combined ranks
+
+library(dplyr)
+library(tidyr)
+library(purrr)
+
+softmax <- function(x) {
+  x <- x - max(x)
+  ex <- exp(x)
+  ex / sum(ex)
+}
+
+dense_rank_desc <- function(x) {
+  dplyr::dense_rank(desc(x))
+}
+
+# Sequential (Plackett–Luce) log-likelihood given weights and an elimination order
+seq_loglik <- function(weights, elim_order_idx) {
+  # weights: positive numeric vector length n
+  # elim_order_idx: integer vector of indices eliminated in order (subset of 1:n)
+  w <- weights
+  ll <- 0
+  remaining <- rep(TRUE, length(w))
+
+  for (e in elim_order_idx) {
+    denom <- sum(w[remaining])
+    if (!remaining[e] || denom <= 0) return(-Inf)
+    ll <- ll + log(w[e]) - log(denom)
+    remaining[e] <- FALSE
+  }
+  ll
+}
+
+# Compute elimination probabilities at each step given weights and an order
+# (used for diagnostics & score-model gradient)
+seq_step_probs <- function(weights, elim_order_idx) {
+  n <- length(weights)
+  remaining <- rep(TRUE, n)
+  probs_by_step <- vector("list", length(elim_order_idx))
+
+  for (t in seq_along(elim_order_idx)) {
+    denom <- sum(weights[remaining])
+    p <- rep(0, n)
+    if (denom > 0) p[remaining] <- weights[remaining] / denom
+    probs_by_step[[t]] <- list(
+      remaining = which(remaining),
+      p = p,
+      elim = elim_order_idx[t]
+    )
+    remaining[elim_order_idx[t]] <- FALSE
+  }
+  probs_by_step
+}
+```
+
+
+# Data Preparation
+```{r Data Preparation}
+
+prep_active_data <- function(df) {
+  df %>%
+    mutate(
+      season = as.integer(season),
+      week_number = as.integer(week_number),
+      season_duration = as.integer(season_duration),
+      team_was_elim_this_week = as.integer(team_was_elim_this_week),
+      JS_weekly_percentage_points = as.numeric(JS_weekly_percentage_points),
+      JS_weekly_rank = as.numeric(JS_weekly_rank)
+    ) %>%
+    # active rows only (your rule)
+    filter(JS_weekly_percentage_points > 0, JS_weekly_rank > 0) %>%
+    # keep needed cols, but retain others too
+    arrange(season, week_number, celebrity_name)
+}
+```
+
+
+# Model per-week
+```{r}
+# SCORE-model per-week inference (fast EM-like simplex updates)
+
+
+infer_week_score <- function(week_df,
+                             kappa = 5,
+                             max_iter = 200,
+                             lr = 0.05,
+                             tol = 1e-7) {
+  # week_df: one (season, week_number) group, active teams only
+  n <- nrow(week_df)
+  if (n <= 1) {
+    return(list(
+      fan_share = rep(1, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  # Exclude finale week from fitting likelihood (still can output uniform)
+  is_finale <- unique(week_df$week_number == week_df$season_duration)
+  if (isTRUE(is_finale)) {
+    return(list(
+      fan_share = rep(1/n, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  elim_idx <- which(week_df$team_was_elim_this_week == 1)
+  K <- length(elim_idx)
+
+  # No elimination observed -> no likelihood signal; output uniform
+  if (K == 0) {
+    return(list(
+      fan_share = rep(1/n, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  # Initialize fan shares uniform
+  p <- rep(1/n, n)
+
+  js <- week_df$JS_weekly_percentage_points
+
+  # Determine an elimination ORDER (worst-first by combined score)
+  combined_score <- js + 100 * p
+  # lowest combined_score eliminated first
+  elim_order <- elim_idx[order(combined_score[elim_idx], decreasing = FALSE)]
+
+  prev_ll <- -Inf
+  converged <- FALSE
+
+  for (iter in seq_len(max_iter)) {
+    # weights for elimination: lower combined score => higher elimination prob
+    combined_score <- js + 100 * p
+    weights <- exp(-kappa * combined_score)
+
+    ll <- seq_loglik(weights, elim_order)
+
+    # Check convergence
+    if (is.finite(prev_ll) && abs(ll - prev_ll) < tol) {
+      converged <- TRUE
+      break
+    }
+    prev_ll <- ll
+
+    # Gradient of loglik wrt p on simplex using sequential step probabilities
+    # weights = exp(-kappa*(js + 100*p))
+    # d log w_i / dp_i = -kappa*100
+    steps <- seq_step_probs(weights, elim_order)
+
+    grad <- rep(0, n)
+    # Contribution from eliminated picks: for each time i eliminated => -kappa*100
+    grad[elim_order] <- grad[elim_order] + (-kappa * 100)
+
+    # Denominator contributions: +kappa*100 * P_t(i) for i in remaining at each step
+    for (st in steps) {
+      grad <- grad + (kappa * 100) * st$p
+    }
+
+    # Exponentiated-gradient update on simplex
+    p_new <- p * exp(lr * grad)
+    p_new <- p_new / sum(p_new)
+
+    # Stabilize: prevent exact zeros
+    p_new <- pmax(p_new, 1e-12)
+    p_new <- p_new / sum(p_new)
+
+    p <- p_new
+  }
+
+  list(
+    fan_share = p,
+    loglik = prev_ll,
+    converged = converged
+  )
+}
+
+# ----------------------------
+# RANK-model per-week inference (simple: optimize logits with optim)
+# ----------------------------
+
+week_rank_negloglik <- function(u, js_rank, elim_idx, kappa) {
+  # u -> fan_share via softmax
+  p <- softmax(u)
+  fan_points <- 100 * p
+  fan_rank <- dense_rank_desc(fan_points) # 1 best
+  combined_rank <- js_rank + fan_rank
+
+  # Higher combined_rank => more likely eliminated
+  weights <- exp(+kappa * combined_rank)
+
+  # Approx order: worst-first by combined_rank among eliminated
+  elim_order <- elim_idx[order(combined_rank[elim_idx], decreasing = TRUE)]
+
+  ll <- seq_loglik(weights, elim_order)
+  # return negative for minimization
+  -ll
+}
+
+infer_week_rank <- function(week_df,
+                            kappa = 5,
+                            maxit = 200) {
+  n <- nrow(week_df)
+  if (n <= 1) {
+    return(list(
+      fan_share = rep(1, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  is_finale <- unique(week_df$week_number == week_df$season_duration)
+  if (isTRUE(is_finale)) {
+    return(list(
+      fan_share = rep(1/n, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  elim_idx <- which(week_df$team_was_elim_this_week == 1)
+  K <- length(elim_idx)
+
+  if (K == 0) {
+    return(list(
+      fan_share = rep(1/n, n),
+      loglik = NA_real_,
+      converged = TRUE
+    ))
+  }
+
+  js_rank <- as.numeric(week_df$JS_weekly_rank)
+
+  # Initialize logits at 0 => uniform shares
+  u0 <- rep(0, n)
+
+  fit <- optim(
+    par = u0,
+    fn = week_rank_negloglik,
+    js_rank = js_rank,
+    elim_idx = elim_idx,
+    kappa = kappa,
+    method = "BFGS",
+    control = list(maxit = maxit, reltol = 1e-8)
+  )
+
+  p <- softmax(fit$par)
+
+  list(
+    fan_share = p,
+    loglik = -fit$value,
+    converged = (fit$convergence == 0)
+  )
+}
+
+# ----------------------------
+# Fit across all weeks for one model type
+# ----------------------------
+
+fit_fan_em <- function(df,
+                       model = c("score", "rank"),
+                       kappa = 5) {
+  model <- match.arg(model)
+  df_active <- prep_active_data(df)
+
+  # Work per (season, week)
+  results <- df_active %>%
+    group_by(season, week_number) %>%
+    group_modify(~{
+      week_df <- .x
+
+      est <- if (model == "score") {
+        infer_week_score(week_df, kappa = kappa)
+      } else {
+        infer_week_rank(week_df, kappa = kappa)
+      }
+
+      week_df %>%
+        mutate(
+          fan_share = est$fan_share,
+          fan_points = 100 * fan_share,
+          em_loglik = est$loglik,
+          em_converged = est$converged
+        )
+    }) %>%
+    ungroup()
+
+  results
+}
+```
+
+# Diagnostics
+```{r Diagnostics}
+# ----------------------------
+# Diagnostics: correctness / validity
+# ----------------------------
+
+diagnostics <- function(fitted_df,
+                        model = c("score", "rank"),
+                        kappa = 5) {
+  model <- match.arg(model)
+
+  diag_week <- fitted_df %>%
+    group_by(season, week_number) %>%
+    summarise(
+      season_duration = first(season_duration),
+      n_teams = n(),
+      n_elim = sum(team_was_elim_this_week == 1),
+      is_finale = (first(week_number) == first(season_duration)),
+      converged = all(em_converged %in% TRUE),
+      loglik = first(em_loglik),
+      .groups = "drop"
+    )
+
+  # Evaluate only weeks with eliminations and not finale
+  eval_weeks <- fitted_df %>%
+    filter(week_number != season_duration) %>%
+    group_by(season, week_number) %>%
+    group_modify(~{
+      w <- .x
+      elim_idx <- which(w$team_was_elim_this_week == 1)
+      K <- length(elim_idx)
+
+      if (K == 0) return(tibble(
+        n_elim = 0L,
+        top1_correct = NA,
+        set_recall_at_k = NA_real_
+      ))
+
+      if (model == "score") {
+        combined <- w$JS_weekly_percentage_points + w$fan_points
+        # predicted elimination probs via weights
+        weights <- exp(-kappa * combined)
+        # most likely eliminated at step 1 is argmax weights
+        pred_top1 <- which.max(weights)
+
+        # predicted worst-K by combined metric (lowest combined)
+        pred_set <- order(combined, decreasing = FALSE)[seq_len(min(K, nrow(w)))]
+      } else {
+        fan_rank <- dense_rank_desc(w$fan_points)
+        combined <- w$JS_weekly_rank + fan_rank
+        weights <- exp(+kappa * combined)
+        pred_top1 <- which.max(weights)
+        # predicted worst-K by combined rank (highest combined)
+        pred_set <- order(combined, decreasing = TRUE)[seq_len(min(K, nrow(w)))]
+      }
+
+      top1_correct <- as.integer(pred_top1 %in% elim_idx)
+
+      # how many actual eliminated are captured in predicted K worst
+      set_recall_at_k <- length(intersect(elim_idx, pred_set)) / K
+
+      tibble(
+        n_elim = K,
+        top1_correct = top1_correct,
+        set_recall_at_k = set_recall_at_k
+      )
+    }) %>%
+    ungroup()
+
+  summary <- eval_weeks %>%
+    filter(!is.na(top1_correct)) %>%
+    summarise(
+      weeks_evaluated = n(),
+      top1_accuracy = mean(top1_correct),
+      mean_set_recall_at_k = mean(set_recall_at_k),
+      .groups = "drop"
+    )
+
+  list(
+    week_table = diag_week,
+    eval_table = eval_weeks,
+    summary = summary
+  )
+}
+```
+
+
+# Usage
+```{r Usage}
+ df <- read.csv("data/processed/mmc5.csv")
+
+# 1) SCORE model
+ fitted_score <- fit_fan_em(df, model = "score", kappa = 5)
+ diag_score <- diagnostics(fitted_score, model = "score", kappa = 5)
+ print(diag_score$summary)
+
+# 2) RANK model
+ fitted_rank <- fit_fan_em(df, model = "rank", kappa = 5)
+ diag_rank <- diagnostics(fitted_rank, model = "rank", kappa = 5)
+ print(diag_rank$summary)
+
+# Inspect results:
+ fitted_score %>% select(season, week_number, celebrity_name, fan_share, fan_points) %>% head(20)
+
+evaluate_models <- function(fitted_score, fitted_rank, kappa = 5) {
+
+  eval_one <- function(fitted_df, model = c("score", "rank")) {
+    model <- match.arg(model)
+
+    fitted_df %>%
+      # evaluate only non-finale weeks that have at least one active team
+      filter(week_number != season_duration) %>%
+      group_by(season, week_number) %>%
+      group_modify(~{
+        w <- .x
+        n <- nrow(w)
+
+        elim_idx <- which(w$team_was_elim_this_week == 1)
+        K <- length(elim_idx)
+
+        # If no elimination observed, skip scoring
+        if (K == 0 || n <= 1) {
+          return(tibble(
+            n_teams = n,
+            n_elim = K,
+            top1_correct = NA_integer_,
+            recall_at_k = NA_real_,
+            mean_logp_elim = NA_real_,
+            brier = NA_real_
+          ))
+        }
+
+        if (model == "score") {
+          combined <- w$JS_weekly_percentage_points + w$fan_points
+          weights <- exp(-kappa * combined)
+        } else {
+          fan_rank <- dplyr::dense_rank(dplyr::desc(w$fan_points))  # 1 best
+          combined <- w$JS_weekly_rank + fan_rank
+          weights <- exp(+kappa * combined)
+        }
+
+        p_elim_step1 <- weights / sum(weights)
+
+        # Top-1 prediction = highest elimination probability
+        pred_top1 <- which.max(p_elim_step1)
+        top1_correct <- as.integer(K == 1 && pred_top1 == elim_idx[1])
+
+        # Predicted eliminated set = worst-K by combined metric
+        if (model == "score") {
+          pred_set <- order(combined, decreasing = FALSE)[seq_len(min(K, n))]
+        } else {
+          pred_set <- order(combined, decreasing = TRUE)[seq_len(min(K, n))]
+        }
+        recall_at_k <- length(intersect(elim_idx, pred_set)) / K
+
+        # Proper scoring: mean log-probability assigned to actual eliminated teams
+        # (order ignored; uses step-1 probability as an approximation)
+        mean_logp_elim <- mean(log(pmax(p_elim_step1[elim_idx], 1e-15)))
+
+        # Brier score on elimination event vector (step-1 approximation)
+        y <- rep(0, n); y[elim_idx] <- 1
+        brier <- mean((p_elim_step1 - y)^2)
+
+        tibble(
+          n_teams = n,
+          n_elim = K,
+          top1_correct = top1_correct,
+          recall_at_k = recall_at_k,
+          mean_logp_elim = mean_logp_elim,
+          brier = brier
+        )
+      }) %>%
+      ungroup() %>%
+      mutate(model = model)
+  }
+
+  score_week <- eval_one(fitted_score, "score")
+  rank_week  <- eval_one(fitted_rank,  "rank")
+
+  per_week <- bind_rows(score_week, rank_week)
+
+  summary <- per_week %>%
+    group_by(model) %>%
+    summarise(
+      weeks_scored = sum(!is.na(recall_at_k)),
+      top1_weeks = sum(!is.na(top1_correct)),
+      top1_accuracy = mean(top1_correct, na.rm = TRUE),
+      mean_recall_at_k = mean(recall_at_k, na.rm = TRUE),
+      mean_logp_elim = mean(mean_logp_elim, na.rm = TRUE),
+      mean_brier = mean(brier, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  list(per_week = per_week, summary = summary)
+}
+
+# After you fit both:
+fitted_score <- fit_fan_em(df, model = "score", kappa = 5)
+fitted_rank  <- fit_fan_em(df, model = "rank",  kappa = 5)
+
+ev <- evaluate_models(fitted_score, fitted_rank, kappa = 5)
+
+print(ev$summary)
+
+# optional: inspect per-week details
+head(ev$per_week)
+
+if (interactive()) View(ev)
+```
+
+# Saving Files
+```{r}
+# SCORE model predictions
+write.csv(
+  fitted_score,
+  "runs/em/predictions/fan_predictions_score_model.csv",
+  row.names = FALSE
+)
+
+# RANK model predictions
+write.csv(
+  fitted_rank,
+  "runs/em/predictions/fan_predictions_rank_model.csv",
+  row.names = FALSE
+)
+write.csv(
+  diag_score$week_table,
+  "runs/em/weekly_diagnostics/week_diagnostics_score_model.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  diag_rank$week_table,
+  "runs/em/weekly_diagnostics/week_diagnostics_rank_model.csv",
+  row.names = FALSE
+)
+
+
+
+
+
+write.csv(
+  ev$per_week %>% filter(model == "score"),
+  "runs/em/weekly_diagnostics/evaluation_per_week_score_model.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  ev$per_week %>% filter(model == "rank"),
+  "runs/em/weekly_diagnostics/evaluation_per_week_rank_model.csv",
+  row.names = FALSE
+)
+
+```
+
+
+
+
+```{r}
+# ============================================================
+# SIMPLE DIAGNOSTICS SUITE for your fitted_score / fitted_rank
+# (Keeps code simple; outputs clean data frames you can save as CSV)
+#
+# Assumes you already have:
+#   fitted_score <- fit_fan_em(df, model="score", kappa=...)
+#   fitted_rank  <- fit_fan_em(df, model="rank",  kappa=...)
+#
+# Requires: dplyr, tidyr, purrr
+# ============================================================
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+})
+
+# ---------- helpers ----------
+entropy <- function(p) {
+  p <- p[p > 0]
+  -sum(p * log(p))
+}
+
+# sequential log-likelihood of an elimination order (subset), given weights
+seq_loglik <- function(weights, elim_order_idx) {
+  ll <- 0
+  remaining <- rep(TRUE, length(weights))
+  for (e in elim_order_idx) {
+    denom <- sum(weights[remaining])
+    if (!remaining[e] || denom <= 0) return(-Inf)
+    ll <- ll + log(weights[e]) - log(denom)
+    remaining[e] <- FALSE
+  }
+  ll
+}
+
+dense_rank_desc <- function(x) {
+  dplyr::dense_rank(dplyr::desc(x))
+}
+
+# ---------- core: per-week metrics for ONE fitted model ----------
+per_week_metrics <- function(fitted_df, model = c("score","rank"), kappa = 5, topk = c(1,2,3)) {
+  model <- match.arg(model)
+
+  fitted_df %>%
+    filter(week_number != season_duration) %>%   # ignore finale
+    group_by(season, week_number) %>%
+    group_modify(~{
+      w <- .x
+      n <- nrow(w)
+      elim_idx <- which(w$team_was_elim_this_week == 1)
+      K <- length(elim_idx)
+
+      # default output for no-elim or tiny weeks
+      if (n <= 1 || K == 0) {
+        return(tibble(
+          n_teams = n,
+          n_elim = K,
+          converged = all(w$em_converged %in% TRUE),
+          mean_em_loglik = mean(w$em_loglik, na.rm = TRUE),
+
+          # prediction metrics
+          top1_correct = NA_integer_,
+          top2_correct = NA_integer_,
+          top3_correct = NA_integer_,
+          recall_at_k = NA_real_,
+
+          # prob metrics
+          max_p = NA_real_,
+          entropy = NA_real_,
+          mean_logp_elim = NA_real_,
+          brier = NA_real_,
+
+          # sequential score aligned with your fitting idea
+          seq_loglik = NA_real_,
+
+          # “margin” (how close the cutoff is)
+          margin = NA_real_
+        ))
+      }
+
+      # compute combined + weights + step-1 probabilities
+      if (model == "score") {
+        combined <- w$JS_weekly_percentage_points + w$fan_points
+        weights <- exp(-kappa * combined)
+        p_step1 <- weights / sum(weights)
+
+        # worst-first order among eliminated (lowest combined first)
+        elim_order <- elim_idx[order(combined[elim_idx], decreasing = FALSE)]
+
+        # margin: 2nd-lowest - lowest combined (bigger = clearer loser)
+        ord <- order(combined, decreasing = FALSE)
+        margin <- if (n >= 2) combined[ord[2]] - combined[ord[1]] else NA_real_
+
+        # predicted “worst-K” set
+        pred_set <- ord[seq_len(min(K, n))]
+      } else {
+        fan_rank <- dense_rank_desc(w$fan_points)
+        combined <- w$JS_weekly_rank + fan_rank
+        weights <- exp(+kappa * combined)
+        p_step1 <- weights / sum(weights)
+
+        # worst-first order among eliminated (highest combined first)
+        elim_order <- elim_idx[order(combined[elim_idx], decreasing = TRUE)]
+
+        # margin: highest - 2nd-highest combined (bigger = clearer loser)
+        ord <- order(combined, decreasing = TRUE)
+        margin <- if (n >= 2) combined[ord[1]] - combined[ord[2]] else NA_real_
+
+        # predicted “worst-K” set
+        pred_set <- ord[seq_len(min(K, n))]
+      }
+
+      # top-k correctness: is actual eliminated team among top-k most likely eliminated (step 1)
+      # For multi-elim weeks, we score "did we flag at least one eliminated team in top-k?"
+      ord_p <- order(p_step1, decreasing = TRUE)
+      topk_correct <- function(k) as.integer(any(ord_p[seq_len(min(k, n))] %in% elim_idx))
+
+      # recall@K: fraction of eliminated found in predicted worst-K set
+      recall_at_k <- length(intersect(elim_idx, pred_set)) / K
+
+      # proper scoring (step-1 approx)
+      mean_logp_elim <- mean(log(pmax(p_step1[elim_idx], 1e-15)))
+      y <- rep(0, n); y[elim_idx] <- 1
+      brier <- mean((p_step1 - y)^2)
+
+      # sequential loglik (aligned with “sequential” assumption)
+      seq_ll <- seq_loglik(weights, elim_order)
+
+      tibble(
+        n_teams = n,
+        n_elim = K,
+        converged = all(w$em_converged %in% TRUE),
+        mean_em_loglik = mean(w$em_loglik, na.rm = TRUE),
+
+        top1_correct = topk_correct(1),
+        top2_correct = topk_correct(2),
+        top3_correct = topk_correct(3),
+        recall_at_k = recall_at_k,
+
+        max_p = max(p_step1),
+        entropy = entropy(p_step1),
+        mean_logp_elim = mean_logp_elim,
+        brier = brier,
+
+        seq_loglik = seq_ll,
+        margin = margin
+      )
+    }) %>%
+    ungroup() %>%
+    mutate(model = model)
+}
+
+# ---------- summary metrics ----------
+summarize_metrics <- function(per_week_df) {
+  per_week_df %>%
+    group_by(model) %>%
+    summarise(
+      weeks_total = n(),
+      weeks_scored = sum(!is.na(top1_correct)),
+      converged_rate = mean(converged, na.rm = TRUE),
+
+      top1_accuracy = mean(top1_correct, na.rm = TRUE),
+      top2_accuracy = mean(top2_correct, na.rm = TRUE),
+      top3_accuracy = mean(top3_correct, na.rm = TRUE),
+
+      mean_recall_at_k = mean(recall_at_k, na.rm = TRUE),
+
+      mean_logp_elim = mean(mean_logp_elim, na.rm = TRUE),
+      mean_brier = mean(brier, na.rm = TRUE),
+
+      mean_entropy = mean(entropy, na.rm = TRUE),
+      mean_max_p = mean(max_p, na.rm = TRUE),
+
+      mean_seq_loglik = mean(seq_loglik, na.rm = TRUE),
+      .groups = "drop"
+    )
+}
+
+# ---------- calibration table (simple) ----------
+# Bin max_p (confidence) and check empirical correctness
+calibration_table <- function(per_week_df, bins = seq(0, 1, by = 0.1)) {
+  per_week_df %>%
+    filter(!is.na(max_p), !is.na(top1_correct)) %>%
+    mutate(
+      bin = cut(max_p, breaks = bins, include.lowest = TRUE, right = TRUE)
+    ) %>%
+    group_by(model, bin) %>%
+    summarise(
+      n = n(),
+      avg_confidence = mean(max_p),
+      top1_accuracy = mean(top1_correct),
+      .groups = "drop"
+    ) %>%
+    arrange(model, bin)
+}
+
+# ---------- season-level breakdown ----------
+season_summary <- function(per_week_df) {
+  per_week_df %>%
+    group_by(model, season) %>%
+    summarise(
+      weeks = n(),
+      top1_accuracy = mean(top1_correct, na.rm = TRUE),
+      mean_recall_at_k = mean(recall_at_k, na.rm = TRUE),
+      mean_logp_elim = mean(mean_logp_elim, na.rm = TRUE),
+      mean_brier = mean(brier, na.rm = TRUE),
+      mean_entropy = mean(entropy, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    arrange(model, season)
+}
+
+# ---------- kappa sensitivity sweep (simple + fast) ----------
+kappa_sweep <- function(df, kappas = c(1,2,5,10)) {
+  map_dfr(kappas, function(k) {
+    t_score <- system.time(fs <- fit_fan_em(df, model="score", kappa=k))
+    t_rank  <- system.time(fr <- fit_fan_em(df, model="rank",  kappa=k))
+
+    pw <- bind_rows(
+      per_week_metrics(fs, "score", kappa=k),
+      per_week_metrics(fr, "rank",  kappa=k)
+    )
+    sm <- summarize_metrics(pw) %>% mutate(kappa = k)
+
+    sm %>%
+      mutate(
+        time_score_sec = unname(t_score["elapsed"]),
+        time_rank_sec  = unname(t_rank["elapsed"])
+      )
+  })
+}
+
+# ---------- bootstrap seasons for uncertainty on metrics ----------
+bootstrap_seasons <- function(df, B = 200, kappa = 5, seed = 1) {
+  set.seed(seed)
+  seasons <- sort(unique(df$season))
+
+  boot_one <- function() {
+    samp <- sample(seasons, size = length(seasons), replace = TRUE)
+    df_b <- df %>% filter(season %in% samp)
+
+    fs <- fit_fan_em(df_b, model="score", kappa=kappa)
+    fr <- fit_fan_em(df_b, model="rank",  kappa=kappa)
+
+    pw <- bind_rows(
+      per_week_metrics(fs, "score", kappa=kappa),
+      per_week_metrics(fr, "rank",  kappa=kappa)
+    )
+    summarize_metrics(pw) %>%
+      select(model, top1_accuracy, mean_brier, mean_logp_elim, mean_recall_at_k, mean_entropy)
+  }
+
+  boots <- map_dfr(seq_len(B), ~ boot_one(), .id = "boot_id") %>%
+    mutate(boot_id = as.integer(boot_id))
+
+  ci <- boots %>%
+    group_by(model) %>%
+    summarise(
+      top1_lo = quantile(top1_accuracy, 0.025, na.rm = TRUE),
+      top1_hi = quantile(top1_accuracy, 0.975, na.rm = TRUE),
+
+      brier_lo = quantile(mean_brier, 0.025, na.rm = TRUE),
+      brier_hi = quantile(mean_brier, 0.975, na.rm = TRUE),
+
+      logp_lo = quantile(mean_logp_elim, 0.025, na.rm = TRUE),
+      logp_hi = quantile(mean_logp_elim, 0.975, na.rm = TRUE),
+
+      recall_lo = quantile(mean_recall_at_k, 0.025, na.rm = TRUE),
+      recall_hi = quantile(mean_recall_at_k, 0.975, na.rm = TRUE),
+
+      ent_lo = quantile(mean_entropy, 0.025, na.rm = TRUE),
+      ent_hi = quantile(mean_entropy, 0.975, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  list(samples = boots, ci = ci)
+}
+
+# ============================================================
+# HOW TO RUN (simple)
+# ============================================================
+
+# Fit your models as you already do:
+ fitted_score <- fit_fan_em(df, model="score", kappa=5)
+ fitted_rank  <- fit_fan_em(df, model="rank",  kappa=5)
+
+# 1) Per-week metrics
+pw_score <- per_week_metrics(fitted_score, "score", kappa=5)
+pw_rank  <- per_week_metrics(fitted_rank,  "rank",  kappa=5)
+pw_all   <- bind_rows(pw_score, pw_rank)
+pw_single <- pw_all %>% filter(n_elim == 1)
+
+pw_single %>%
+  group_by(model) %>%
+  summarise(
+    weeks_single = n(),
+    top1_accuracy_single = mean(top1_correct, na.rm = TRUE),
+    mean_logp_single = mean(mean_logp_elim, na.rm = TRUE),
+    mean_brier_single = mean(brier, na.rm = TRUE),
+    mean_entropy_single = mean(entropy, na.rm = TRUE),
+    .groups = "drop"
+  )
+pw_multi <- pw_all %>% filter(n_elim >= 2)
+
+pw_multi %>%
+  group_by(model) %>%
+  summarise(
+    weeks_multi = n(),
+    mean_recall_at_k = mean(recall_at_k, na.rm = TRUE),
+    .groups = "drop"
+  )
+pw_all %>%
+  group_by(model) %>%
+  summarise(
+    pct_maxp_over_0_9 = mean(max_p > 0.9, na.rm = TRUE),
+    pct_maxp_over_0_99 = mean(max_p > 0.99, na.rm = TRUE),
+    median_maxp = median(max_p, na.rm = TRUE),
+    median_entropy = median(entropy, na.rm = TRUE),
+    .groups = "drop"
+  )
+sweep_tbl <- kappa_sweep(df, kappas = c(0.25, 0.5, 1, 2, 5))
+print(sweep_tbl)
+
+# 2) Summary table
+summary_tbl <- summarize_metrics(pw_all)
+print(summary_tbl)
+
+# 3) Calibration table (confidence vs accuracy)
+calib_tbl <- calibration_table(pw_all)
+print(calib_tbl)
+
+# 4) Season breakdown
+season_tbl <- season_summary(pw_all)
+print(head(season_tbl, 10))
+
+# 5) Kappa sweep (optional)
+# sweep_tbl <- kappa_sweep(df, kappas=c(1,2,5,10))
+ #print(sweep_tbl)
+
+# 6) Bootstrap uncertainty (optional; can take time)
+# boot <- bootstrap_seasons(df, B=200, kappa=5, seed=1)
+# print(boot$ci)
+bind_rows(
+  fitted_score %>% mutate(model = "score"),
+  fitted_rank  %>% mutate(model = "rank")
+) %>%
+  group_by(model, season, week_number) %>%
+  summarise(
+    max_share = max(fan_share),
+    min_share = min(fan_share),
+    .groups = "drop"
+  ) %>%
+  group_by(model) %>%
+  summarise(
+    pct_maxshare_over_0_8 = mean(max_share > 0.8),
+    pct_maxshare_over_0_9 = mean(max_share > 0.9),
+    median_maxshare = median(max_share),
+    .groups = "drop"
+  )
+
+# ============================================================
+# SAVE EVERYTHING (CSV)
+# ============================================================
+dir.create("runs/em/metrics", showWarnings = FALSE)
+write.csv(pw_all,       "runs/em/metrics/per_week_metrics.csv", row.names = FALSE)
+write.csv(summary_tbl,  "runs/em/metrics/summary_metrics.csv",  row.names = FALSE)
+write.csv(calib_tbl,    "runs/em/metrics/calibration_table.csv",row.names = FALSE)
+write.csv(season_tbl,   "runs/em/metrics/season_metrics.csv",   row.names = FALSE)
+ write.csv(sweep_tbl, "runs/em/metrics/kappa_sweep.csv", row.names = FALSE)
+#write.csv(boot$samples, "runs/em/metrics/bootstrap_samples.csv", row.names = FALSE)
+# write.csv(boot$ci, "runs/em/metrics/bootstrap_ci.csv", row.names = FALSE)
+```
+
+
+
+# Task 2
+```{r}
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(purrr)
+})
+
+# ------------------------------------------------------------
+# Helper: get "eliminated set" for a week under a rule
+# (handles ties by returning all tied contestants)
+# ------------------------------------------------------------
+elim_set_score <- function(w) {
+  # lowest combined score eliminated
+  comb <- w$JS_weekly_percentage_points + w$fan_points
+  w$celebrity_name[comb == min(comb, na.rm = TRUE)]
+}
+
+elim_set_rank <- function(w) {
+  # highest combined rank eliminated
+  fan_rank <- dplyr::dense_rank(dplyr::desc(w$fan_points))  # 1 is best
+  comb <- w$JS_weekly_rank + fan_rank
+  w$celebrity_name[comb == max(comb, na.rm = TRUE)]
+}
+
+elim_set_judges_score <- function(w) {
+  # judges-only: lowest judge percentage points
+  j <- w$JS_weekly_percentage_points
+  w$celebrity_name[j == min(j, na.rm = TRUE)]
+}
+
+elim_set_judges_rank <- function(w) {
+  # judges-only: highest judge rank (worst)
+  r <- w$JS_weekly_rank
+  w$celebrity_name[r == max(r, na.rm = TRUE)]
+}
+
+# ------------------------------------------------------------
+# MAIN COMPARISON FUNCTION
+# Inputs:
+#   fitted_score: output of fit_fan_em(df, model="score", ...)
+#   fitted_rank : output of fit_fan_em(df, model="rank",  ...)
+# Output:
+#   list(per_week=..., per_season=..., season_favor_summary=...)
+# ------------------------------------------------------------
+compare_rank_vs_percentage <- function(fitted_score, fitted_rank) {
+
+  sdat <- fitted_score %>%
+    select(season, week_number, season_duration, celebrity_name,
+           JS_weekly_percentage_points, JS_weekly_rank,
+           team_was_elim_this_week, fan_points) %>%
+    mutate(method = "percentage")
+
+  rdat <- fitted_rank %>%
+    select(season, week_number, season_duration, celebrity_name,
+           JS_weekly_percentage_points, JS_weekly_rank,
+           team_was_elim_this_week, fan_points) %>%
+    mutate(method = "rank")
+
+  all_dat <- bind_rows(sdat, rdat)
+
+  per_week <- all_dat %>%
+    filter(week_number != season_duration) %>%
+    group_by(season, week_number, method) %>%
+    group_modify(~{
+      w <- .x
+      method_now <- .y$method[[1]]  # <-- FIX: method comes from group keys
+
+      actual <- w$celebrity_name[w$team_was_elim_this_week == 1]
+      K <- length(actual)
+
+      if (K == 0) {
+        return(tibble(
+          n_teams = nrow(w),
+          n_elim = 0L,
+          actual_elim = NA_character_,
+          predicted_elim = NA_character_,
+          judges_only_elim = NA_character_,
+          agree_with_actual = NA_integer_,
+          flip_vs_judges = NA_integer_,
+          judge_margin = NA_real_,
+          fan_spread = NA_real_,
+          judge_spread = NA_real_,
+          spread_ratio = NA_real_
+        ))
+      }
+
+      # predicted eliminated set by method
+      pred <- if (method_now == "percentage") elim_set_score(w) else elim_set_rank(w)
+
+      # judges-only eliminated set
+      jonly <- if (method_now == "percentage") elim_set_judges_score(w) else elim_set_judges_rank(w)
+
+      agree <- as.integer(all(actual %in% pred))
+      flip <- as.integer(!setequal(jonly, pred))
+
+      if (method_now == "percentage") {
+        ord <- order(w$JS_weekly_percentage_points, decreasing = FALSE)
+        jm <- if (nrow(w) >= 2) w$JS_weekly_percentage_points[ord[2]] - w$JS_weekly_percentage_points[ord[1]] else NA_real_
+        jspread <- sd(w$JS_weekly_percentage_points)
+        fspread <- sd(w$fan_points)
+      } else {
+        ord <- order(w$JS_weekly_rank, decreasing = TRUE)
+        jm <- if (nrow(w) >= 2) w$JS_weekly_rank[ord[1]] - w$JS_weekly_rank[ord[2]] else NA_real_
+        fan_rank <- dplyr::dense_rank(dplyr::desc(w$fan_points))
+        jspread <- sd(w$JS_weekly_rank)
+        fspread <- sd(fan_rank)
+      }
+
+      tibble(
+        n_teams = nrow(w),
+        n_elim = K,
+        actual_elim = paste(actual, collapse = " | "),
+        predicted_elim = paste(pred, collapse = " | "),
+        judges_only_elim = paste(jonly, collapse = " | "),
+        agree_with_actual = agree,
+        flip_vs_judges = flip,
+        judge_margin = jm,
+        fan_spread = fspread,
+        judge_spread = jspread,
+        spread_ratio = ifelse(is.finite(jspread) && jspread > 0, fspread / jspread, NA_real_)
+      )
+    }) %>%
+    ungroup()
+
+  per_week_wide <- per_week %>%
+    select(season, week_number, method, predicted_elim, flip_vs_judges, judge_margin, spread_ratio, agree_with_actual) %>%
+    pivot_wider(names_from = method,
+                values_from = c(predicted_elim, flip_vs_judges, judge_margin, spread_ratio, agree_with_actual))
+
+  per_week_compare <- per_week_wide %>%
+    mutate(methods_agree = as.integer(predicted_elim_percentage == predicted_elim_rank))
+
+  per_season <- per_week %>%
+    filter(!is.na(agree_with_actual)) %>%
+    group_by(season, method) %>%
+    summarise(
+      weeks_scored = n(),
+      agree_with_actual_rate = mean(agree_with_actual, na.rm = TRUE),
+      flip_vs_judges_rate = mean(flip_vs_judges, na.rm = TRUE),
+      median_judge_margin = median(judge_margin, na.rm = TRUE),
+      median_spread_ratio = median(spread_ratio, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  season_compare <- per_week_compare %>%
+    filter(!is.na(methods_agree)) %>%
+    group_by(season) %>%
+    summarise(
+      weeks_scored = n(),
+      methods_agree_rate = mean(methods_agree, na.rm = TRUE),
+      flip_rate_percentage = mean(flip_vs_judges_percentage, na.rm = TRUE),
+      flip_rate_rank       = mean(flip_vs_judges_rank, na.rm = TRUE),
+      median_spread_ratio_percentage = median(spread_ratio_percentage, na.rm = TRUE),
+      median_spread_ratio_rank       = median(spread_ratio_rank, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    mutate(
+      favor_fans_by_flip = case_when(
+        flip_rate_percentage > flip_rate_rank ~ "percentage favors fans more (more flips)",
+        flip_rate_rank > flip_rate_percentage ~ "rank favors fans more (more flips)",
+        TRUE ~ "tie"
+      ),
+      favor_fans_by_spread = case_when(
+        median_spread_ratio_percentage > median_spread_ratio_rank ~ "percentage has larger fan spread vs judge",
+        median_spread_ratio_rank > median_spread_ratio_percentage ~ "rank has larger fan spread vs judge",
+        TRUE ~ "tie"
+      )
+    )
+
+  list(
+    per_week = per_week,
+    per_week_compare = per_week_compare,
+    per_season = per_season,
+    season_compare = season_compare
+  )
+}
+
+
+# ------------------------------------------------------------
+# USAGE:
+# (You already have fitted_score and fitted_rank)
+# ------------------------------------------------------------
+
+ comp <- compare_rank_vs_percentage(fitted_score, fitted_rank)
+
+ if (interactive()) View(comp$season_compare)
+ if (interactive()) View(comp$per_season)
+ if (interactive()) View(comp$per_week_compare)
+
+# ------------------------------------------------------------
+# SAVE OUTPUTS (simple)
+# ------------------------------------------------------------
+ dir.create("runs/em/comparison", showWarnings = FALSE)
+ write.csv(comp$per_week,         "runs/em/comparison/per_week_method_metrics.csv", row.names = FALSE)
+ write.csv(comp$per_week_compare, "runs/em/comparison/per_week_method_compare.csv", row.names = FALSE)
+ write.csv(comp$per_season,       "runs/em/comparison/per_season_method_metrics.csv", row.names = FALSE)
+ write.csv(comp$season_compare,   "runs/em/comparison/season_compare_favor_fans.csv", row.names = FALSE)
+
+```
+
+
+```{r}
+df <- read.csv("data/processed/mmc5.csv")
+library(dplyr)
+library(ggplot2)
+
+df_plot <- df %>%
+  filter(JS_weekly_rank > 0) %>%                 # drop post-elimination rows
+  mutate(
+    season = as.integer(season),
+    week_number = as.integer(week_number)
+  )
+
+out_dir <- "runs/em/season_rank_plots"
+dir.create(out_dir, showWarnings = FALSE)
+
+seasons <- sort(unique(df_plot$season))
+
+for (s in seasons) {
+
+  p <- df_plot %>%
+    filter(season == s) %>%
+    ggplot(aes(x = week_number, y = JS_weekly_rank,
+               group = celebrity_name, color = celebrity_name)) +
+    geom_line(linewidth = 1, alpha = 0.9) +
+    geom_point(size = 2, alpha = 0.9) +
+    scale_y_reverse() +
+    labs(
+      title = paste("Judges' Rank Trajectories — Season", s),
+      x = "Week",
+      y = "Judges' Rank (1 = best)",
+      color = "Celebrity"
+    ) +
+    theme_minimal(base_size = 13) +
+    theme(legend.position = "right")
+
+  ggsave(
+    filename = file.path(out_dir, paste0("season_", s, "_rank.png")),
+    plot = p,
+    width = 10,
+    height = 6,
+    dpi = 300
+  )
+}
+
+cat("Saved", length(seasons), "plots to:", out_dir, "\n")
+
+
+```
+
+

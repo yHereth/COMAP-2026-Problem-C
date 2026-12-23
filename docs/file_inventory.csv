@@ -1,0 +1,77 @@
+original_archive_path,repository_path,disposition,notes
+.goutputstream-OVLL03,,Excluded from GitHub package,Hidden autosave/draft Word document; not the retained report.
+2026_MCM_Problem_C.pdf,docs/competition/2026_MCM_Problem_C.pdf,Preserved,COMAP problem statement; third-party material.
+2026_MCM_Problem_C_Data.csv,data/raw/2026_MCM_Problem_C_Data.csv,Preserved,Original contest data; third-party material.
+COMAP Report (1).docx,report/COMAP_2026_Problem_C_Report.docx,Preserved,Editable report copy supplied in archive; may differ from PDF.
+COMAP Report.docx,,Excluded from GitHub package,Empty zero-byte file.
+COMAP Report.pdf,report/COMAP_2026_Problem_C_Report.pdf,Preserved,Original report PDF (including AI-use report).
+Expectation_Maximisation_mmc_C.Rmd,analysis/em_fan_vote_estimation.Rmd,Adapted,"Primary model; changed title, data/output paths, and guarded View calls; no statistical logic changed."
+Insights COMAP.pdf,docs/planning/modeling_insights.pdf,Preserved,Contest-related planning notes.
+Inverse_Optimization_MMC_3.Rmd,analysis/inverse_optimization.Rmd,Adapted,Alternative model; updated input paths and guarded View calls. Not runtime-tested.
+MCM-ICM_Summary.docx,,Excluded from GitHub package,Blank official summary template; not a completed report.
+Some code byd deepseek.Rmd,analysis/experimental/deepseek_model_experiments.Rmd,Preserved,Historic AI-assisted experiments; original contents retained. Not part of primary run.
+Template COMAP.pdf,docs/planning/report_outline.pdf,Preserved,Contest-related report outline.
+Winn and Kay 1974 - Agrarian Reform and Rural Revolution in Allende's Chile.pdf,,Excluded from GitHub package,Unrelated copyrighted historical article.
+archive (3)/season_rank_plots/season_10_rank.png,figures/season_rank/season_10_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_11_rank.png,figures/season_rank/season_11_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_12_rank.png,figures/season_rank/season_12_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_13_rank.png,figures/season_rank/season_13_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_14_rank.png,figures/season_rank/season_14_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_15_rank.png,figures/season_rank/season_15_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_16_rank.png,figures/season_rank/season_16_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_17_rank.png,figures/season_rank/season_17_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_18_rank.png,figures/season_rank/season_18_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_19_rank.png,figures/season_rank/season_19_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_1_rank.png,figures/season_rank/season_1_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_20_rank.png,figures/season_rank/season_20_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_21_rank.png,figures/season_rank/season_21_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_22_rank.png,figures/season_rank/season_22_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_23_rank.png,figures/season_rank/season_23_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_24_rank.png,figures/season_rank/season_24_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_25_rank.png,figures/season_rank/season_25_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_26_rank.png,figures/season_rank/season_26_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_27_rank.png,figures/season_rank/season_27_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_28_rank.png,figures/season_rank/season_28_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_29_rank.png,figures/season_rank/season_29_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_2_rank.png,figures/season_rank/season_2_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_30_rank.png,figures/season_rank/season_30_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_31_rank.png,figures/season_rank/season_31_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_32_rank.png,figures/season_rank/season_32_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_33_rank.png,figures/season_rank/season_33_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_34_rank.png,figures/season_rank/season_34_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_3_rank.png,figures/season_rank/season_3_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_4_rank.png,figures/season_rank/season_4_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_5_rank.png,figures/season_rank/season_5_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_6_rank.png,figures/season_rank/season_6_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_7_rank.png,figures/season_rank/season_7_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_8_rank.png,figures/season_rank/season_8_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/season_rank_plots/season_9_rank.png,figures/season_rank/season_9_rank.png,Preserved,Original season judge-rank trajectory plot.
+archive (3)/trial1_track.csv,,Excluded from GitHub package,Unrelated/undocumented frame-coordinate tracking data; no DWTS linkage found.
+archive (3)/trial2_track.csv,,Excluded from GitHub package,Unrelated/undocumented frame-coordinate tracking data; no DWTS linkage found.
+archive (3)/trial3_track.csv,,Excluded from GitHub package,Unrelated/undocumented frame-coordinate tracking data; no DWTS linkage found.
+compare_results/mmc5.csv_0.ods,data/source_spreadsheets/mmc5_version_0.ods,Preserved,Alternate spreadsheet snapshot; different row ordering and no identifier.
+compare_results/mmc5.csv_1.ods,data/processed/mmc5.csv,Derived,"CSV restored from the spreadsheet, with blank first header named X; all active keys and shared column values verified against saved predictions."
+compare_results/mmc5.csv_1.ods,data/source_spreadsheets/mmc5_version_1.ods,Preserved,Processed source spreadsheet; includes original row identifier.
+compare_results/per_season_method_metrics.csv,results/voting_rule_comparison/per_season_method_metrics.csv,Preserved,Original saved evaluation or voting-rule comparison.
+compare_results/per_week_method_compare.csv,results/voting_rule_comparison/per_week_method_compare.csv,Preserved,Original saved evaluation or voting-rule comparison.
+compare_results/per_week_method_metrics.csv,results/voting_rule_comparison/per_week_method_metrics.csv,Preserved,Original saved evaluation or voting-rule comparison.
+compare_results/season_compare_favor_fans.csv,results/voting_rule_comparison/season_compare_favor_fans.csv,Preserved,Original saved evaluation or voting-rule comparison.
+descriptive_statistics_inclass.qmd,,Excluded from GitHub package,Unrelated R coursework using NBA data.
+em_results (2).zip,results/em_metrics/,Duplicate omitted,Nested archive contents identical to retained extracted metric tables.
+em_results.zip,results/em_metrics/,Duplicate omitted,Nested archive contents identical to retained extracted metric tables.
+em_results/calibration_table.csv,results/em_metrics/calibration_table.csv,Preserved,Original saved evaluation or voting-rule comparison.
+em_results/kappa_sweep.csv,results/em_metrics/kappa_sweep.csv,Preserved,Original saved evaluation or voting-rule comparison.
+em_results/per_week_metrics.csv,results/em_metrics/per_week_metrics.csv,Preserved,Original saved evaluation or voting-rule comparison.
+em_results/season_metrics.csv,results/em_metrics/season_metrics.csv,Preserved,Original saved evaluation or voting-rule comparison.
+em_results/summary_metrics.csv,results/em_metrics/summary_metrics.csv,Preserved,Original saved evaluation or voting-rule comparison.
+evaluation_per_week_rank_model.csv,results/weekly_diagnostics/evaluation_per_week_rank_model.csv,Preserved,Original weekly model diagnostics.
+evaluation_per_week_score_model.csv,results/weekly_diagnostics/evaluation_per_week_score_model.csv,Preserved,Original weekly model diagnostics.
+fan_predictions_rank_model.csv,results/predictions/fan_predictions_rank_model.csv,Preserved,Saved EM fan-share predictions.
+fan_predictions_rank_model2.csv,results/predictions/fan_predictions_rank_model.csv,Duplicate omitted,SHA-256 identical to retained file.
+fan_predictions_score_model.csv,results/predictions/fan_predictions_score_model.csv,Preserved,Saved EM fan-share predictions.
+inverse optimisatinon.Rmd,analysis/experimental/early_preprocessing_and_inverse_optimization.Rmd,Preserved,Historic mixed notebook; original contents retained. Some input files are unavailable.
+mmc5_with_est777imated_fan_scores.csv,results/experimental/mmc5_with_estimated_fan_scores.csv,Duplicate omitted,SHA-256 identical to retained file.
+mmc5_with_estimated_fan_scores.csv,results/experimental/mmc5_with_estimated_fan_scores.csv,Preserved,Earlier model estimates; distinct schema from EM outputs.
+objects_and_operators_inclass.qmd,,Excluded from GitHub package,Unrelated R coursework.
+week_diagnostics_rank_model.csv,results/weekly_diagnostics/week_diagnostics_rank_model.csv,Preserved,Original weekly model diagnostics.
+week_diagnostics_score_model.csv,results/weekly_diagnostics/week_diagnostics_score_model.csv,Preserved,Original weekly model diagnostics.

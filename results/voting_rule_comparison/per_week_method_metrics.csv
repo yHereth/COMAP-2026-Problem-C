@@ -1,0 +1,605 @@
+"season","week_number","method","n_teams","n_elim","actual_elim","predicted_elim","judges_only_elim","agree_with_actual","flip_vs_judges","judge_margin","fan_spread","judge_spread","spread_ratio"
+1,1,"percentage",6,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+1,1,"rank",6,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+1,2,"percentage",6,1,"Trista Sutter","Trista Sutter","Evander Holyfield",1,1,0.0247933885,17.4986712947058,0.0367435699249771,476.237647306304
+1,2,"rank",6,1,"Trista Sutter","Trista Sutter","Evander Holyfield",1,1,1,1.87082869338697,1.87082869338697,1
+1,3,"percentage",5,1,"Evander Holyfield","Evander Holyfield","Evander Holyfield",1,0,0.0754716981,14.5304253642051,0.0468859382795472,309.910090261405
+1,3,"rank",5,1,"Evander Holyfield","Evander Holyfield","Evander Holyfield",1,0,1,1.58113883008419,1.58113883008419,1
+1,4,"percentage",4,1,"Rachel Hunter","Rachel Hunter","Joey McIntyre",1,1,0.0108695653,25.8739908975468,0.0319991335903896,808.584108205905
+1,4,"rank",4,1,"Rachel Hunter","Rachel Hunter","Joey McIntyre",1,1,1,1.29099444873581,1.29099444873581,1
+1,5,"percentage",3,1,"Joey McIntyre","Joey McIntyre","Joey McIntyre",1,0,0.0136986301,46.6023407010886,0.0323686001770587,1439.73914368154
+1,5,"rank",3,1,"Joey McIntyre","Joey McIntyre","Joey McIntyre",1,0,1,1,1,1
+2,1,"percentage",10,1,"Kenny Mayne","Kenny Mayne","Master P",1,1,0.00512820513,4.62801486797967,0.0212475263076681,217.814290518584
+2,1,"rank",10,1,"Kenny Mayne","Kenny Mayne","Master P",1,1,1,2.65832027165025,2.75075747143703,0.966395728904994
+2,2,"percentage",9,1,"Tatum O'Neal","Tatum O'Neal","Master P",1,1,0.005,5.37145631344354,0.0211804417118981,253.604546425778
+2,2,"rank",9,1,"Tatum O'Neal","Tatum O'Neal","Master P",1,1,1,2.34520787991171,2.2973414586817,1.02083557106808
+2,3,"percentage",8,1,"Giselle Fernandez","Giselle Fernandez","Master P",1,1,0.02747252748,8.60895806499253,0.0248774317175356,346.054936970212
+2,3,"rank",8,1,"Giselle Fernandez","Giselle Fernandez","Master P",1,1,1,2.12132034355964,1.83225076262581,1.15776747748194
+2,4,"percentage",7,1,"Master P","Master P","Master P",1,0,0.08227848101,7.51056579635238,0.0429039148831423,175.055488917712
+2,4,"rank",7,1,"Master P","Master P","Master P",1,0,1,1.71824938596845,1.79947082168487,0.954863710632231
+2,5,"percentage",6,1,"Tia Carrere","Tia Carrere","Tia Carrere",1,0,0.00662251659999999,10.0825961260056,0.0193833566658731,520.167703654614
+2,5,"rank",6,1,"Tia Carrere","Tia Carrere","Tia Carrere",1,0,1,1.87082869338697,1.87082869338697,1
+2,6,"percentage",5,1,"George Hamilton","George Hamilton","George Hamilton | Jerry Rice",1,1,0,18.7678750293349,0.0263694405026855,711.728222956551
+2,6,"rank",5,1,"George Hamilton","George Hamilton","George Hamilton | Jerry Rice",1,1,0,1.14017542509914,1,1.14017542509914
+2,7,"percentage",4,1,"Lisa Rinna","Lisa Rinna","Jerry Rice",1,1,0.0588235294,39.0177894924189,0.0330049180662176,1182.18107417015
+2,7,"rank",4,1,"Lisa Rinna","Lisa Rinna","Jerry Rice",1,1,1,0.816496580927726,0.957427107756338,0.852802865422442
+3,1,"percentage",11,1,"Tucker Carlson","Tucker Carlson","Tucker Carlson",1,0,0.0141509434,3.49175669003907,0.0196863657174548,177.3692889868
+3,1,"rank",11,1,"Tucker Carlson","Tucker Carlson","Tucker Carlson",1,0,1,2.65945995885016,2.96954235837474,0.89557906165235
+3,2,"percentage",10,1,"Shanna Moakler","Shanna Moakler","Jerry Springer",1,1,0.00869565218,3.87891933026843,0.0126344896914721,307.010368047281
+3,2,"rank",10,1,"Shanna Moakler","Shanna Moakler","Jerry Springer",1,1,1,1.95505043981536,2.00277585143997,0.976170367946916
+3,3,"percentage",9,1,"Harry Hamlin","Harry Hamlin","Emmitt Smith",1,1,0.00966183579,4.71654133706978,0.0132300134707007,356.503139434821
+3,3,"rank",9,1,"Harry Hamlin","Harry Hamlin","Emmitt Smith",1,1,1,1.58989866902824,1.30170827931778,1.22139398995104
+3,4,"percentage",8,1,"Vivica A. Fox","Vivica A. Fox","Sara Evans",1,1,0.0101010101,6.14937887657724,0.0154492158183689,398.038253130345
+3,4,"rank",8,1,"Vivica A. Fox","Vivica A. Fox","Sara Evans",1,1,1,2.03100960115899,1.59798980865694,1.27097781860449
+3,5,"percentage",7,2,"Sara Evans | Willa Ford","Sara Evans","Jerry Springer | Sara Evans",0,1,0,9.55280809961508,0.00808756964481285,1181.17166456081
+3,5,"rank",7,2,"Sara Evans | Willa Ford","Sara Evans","Jerry Springer | Sara Evans",0,1,0,1.29099444873581,0.951189731211342,1.35724178507659
+3,6,"percentage",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+3,6,"rank",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+3,7,"percentage",5,1,"Jerry Springer","Jerry Springer","Jerry Springer",1,0,0.0296296296,11.5427335868452,0.0171733675670779,672.129886101845
+3,7,"rank",5,1,"Jerry Springer","Jerry Springer","Jerry Springer",1,0,1,1.14017542509914,1.30384048104053,0.874474632195206
+3,8,"percentage",4,1,"Monique Coleman","Monique Coleman","Monique Coleman",1,0,0.0045871559,17.7431884645336,0.00794518717726437,2233.19955448083
+3,8,"rank",4,1,"Monique Coleman","Monique Coleman","Monique Coleman",1,0,1,0.957427107756338,0.816496580927726,1.17260393995586
+3,9,"percentage",3,1,"Joey Lawrence","Joey Lawrence","Emmitt Smith | Joey Lawrence | Mario Lopez",1,1,0,28.8675134588799,0,NA
+3,9,"rank",3,1,"Joey Lawrence","Joey Lawrence","Emmitt Smith | Joey Lawrence | Mario Lopez",1,1,0,0.577350269189626,0,NA
+4,1,"percentage",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+4,1,"rank",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+4,2,"percentage",11,1,"Paulina Porizkova","Paulina Porizkova","Clyde Drexler",1,1,0.0081632653,3.24819101403845,0.0109659894604344,296.2059215685
+4,2,"rank",11,1,"Paulina Porizkova","Paulina Porizkova","Clyde Drexler",1,1,1,2.14899553703162,1.77866139656663,1.20820946650096
+4,3,"percentage",10,1,"Shandi Finnessey","Shandi Finnessey","Clyde Drexler",1,1,0.01834862386,3.97056641231801,0.0118044397907859,336.362121599136
+4,3,"rank",10,1,"Shandi Finnessey","Shandi Finnessey","Clyde Drexler",1,1,1,1.59513148186739,1.42984070596848,1.11560083246263
+4,4,"percentage",9,1,"Leeza Gibbons","Leeza Gibbons","Clyde Drexler",1,1,0.00526315790000001,5.82152161400917,0.024467238052493,237.931294146052
+4,4,"rank",9,1,"Leeza Gibbons","Leeza Gibbons","Clyde Drexler",1,1,1,2.34520787991171,2,1.17260393995586
+4,5,"percentage",8,1,"Clyde Drexler","Clyde Drexler","Clyde Drexler",1,0,0.02272727273,7.46493345879989,0.0329909114244514,226.2724228124
+4,5,"rank",8,1,"Clyde Drexler","Clyde Drexler","Clyde Drexler",1,0,1,2.44948974278318,2.44948974278318,1
+4,6,"percentage",7,1,"Heather Mills","Heather Mills","John Ratzenberger",1,1,0.0117647059,9.11220027174793,0.0208565943707916,436.897803627472
+4,6,"rank",7,1,"Heather Mills","Heather Mills","John Ratzenberger",1,1,1,1.79947082168487,1.95180014589707,0.921954445729289
+4,7,"percentage",6,1,"John Ratzenberger","John Ratzenberger","Billy Ray Cyrus",1,1,0.0226537217,16.4044314450983,0.0270570290651971,606.29093480921
+4,7,"rank",6,1,"John Ratzenberger","John Ratzenberger","Billy Ray Cyrus",1,1,1,1.04880884817015,1.16904519445001,0.897149958914611
+4,8,"percentage",5,1,"Billy Ray Cyrus","Billy Ray Cyrus","Billy Ray Cyrus",1,0,0.0358565737,15.2685056895192,0.0315471440633663,483.990108862169
+4,8,"rank",5,1,"Billy Ray Cyrus","Billy Ray Cyrus","Billy Ray Cyrus",1,0,1,1.58113883008419,1.58113883008419,1
+4,9,"percentage",4,1,"Ian Ziering","Ian Ziering","Ian Ziering",1,0,0.0042194093,16.7989106809684,0.0040397768425392,4158.37590435056
+4,9,"rank",4,1,"Ian Ziering","Ian Ziering","Ian Ziering",1,0,1,0.816496580927726,0.957427107756338,0.852802865422442
+5,1,"percentage",12,1,"Josie Maran","Josie Maran","Josie Maran",1,0,0.00778210117,2.76267538618831,0.0114298826939998,241.706363936577
+5,1,"rank",12,1,"Josie Maran","Josie Maran","Josie Maran",1,0,1,1.66969421987344,1.62135371797393,1.02981490180929
+5,2,"percentage",11,1,"Albert Reed","Albert Reed","Wayne Newton",1,1,0.01260504202,3.4582414882078,0.0142204052561053,243.188673313164
+5,2,"rank",11,1,"Albert Reed","Albert Reed","Wayne Newton",1,1,1,2.16585066219005,1.74772579501061,1.2392393980641
+5,3,"percentage",10,1,"Wayne Newton","Wayne Newton","Wayne Newton",1,0,0.00836820084000001,3.83776477927751,0.0137291210104035,279.534631268046
+5,3,"rank",10,1,"Wayne Newton","Wayne Newton","Wayne Newton",1,0,1,1.95789002074512,2.20100986922922,0.889541681805706
+5,4,"percentage",9,1,"Floyd Mayweather Jr.","Floyd Mayweather Jr.","Mark Cuban",1,1,0.00427350427000001,4.46526064920032,0.0100222558979014,445.534487912579
+5,4,"rank",9,1,"Floyd Mayweather Jr.","Floyd Mayweather Jr.","Mark Cuban",1,1,1,1.20185042515466,1.20185042515466,1
+5,5,"percentage",8,1,"Mark Cuban","Mark Cuban","Marie Osmond | Mark Cuban",1,1,0,5.86013647804865,0.0150604137235985,389.108598581609
+5,5,"rank",8,1,"Mark Cuban","Mark Cuban","Marie Osmond | Mark Cuban",1,1,0,2,1.83225076262581,1.09155364581963
+5,6,"percentage",7,1,"Sabrina Bryan","Sabrina Bryan","Jane Seymour",1,1,0.0055555556,7.78166299813994,0.0156196713578569,498.196333319502
+5,6,"rank",7,1,"Sabrina Bryan","Sabrina Bryan","Jane Seymour",1,1,1,2.16024689946929,1.71824938596845,1.25723711418742
+5,7,"percentage",6,1,"Jane Seymour","Jane Seymour","Jane Seymour",1,0,0.00320512819999999,8.27392326659075,0.00453273576958446,1825.37074455352
+5,7,"rank",6,1,"Jane Seymour","Jane Seymour","Jane Seymour",1,0,1,1.47196014438797,1.4142135623731,1.04083299973307
+5,8,"percentage",5,1,"Cameron Mathison","Cameron Mathison","Marie Osmond",1,1,0.00380228130000002,13.7857952241561,0.0138666026889015,994.172511713337
+5,8,"rank",5,1,"Cameron Mathison","Cameron Mathison","Marie Osmond",1,1,1,1.58113883008419,1.58113883008419,1
+5,9,"percentage",4,1,"Jennie Garth","Jennie Garth","Marie Osmond",1,1,0.00854700859999999,18.9789507364679,0.00818313767164324,2319.2755026272
+5,9,"rank",4,1,"Jennie Garth","Jennie Garth","Marie Osmond",1,1,1,0.816496580927726,0.957427107756338,0.852802865422442
+6,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+6,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+6,2,"percentage",12,2,"Monica Seles | Penn Jillette","Monica Seles","Monica Seles",0,0,0.00389105058999999,8.36848904406575,0.0163792881157365,510.91897187068
+6,2,"rank",12,2,"Monica Seles | Penn Jillette","Monica Seles","Monica Seles",0,0,1,2.42930342928074,2.64431923988467,0.918687650355972
+6,3,"percentage",10,1,"Steve Guttenberg","Steve Guttenberg","Marissa Jaret Winokur",1,1,0.00877192983000001,3.83260523806159,0.0114745127810776,334.010280975229
+6,3,"rank",10,1,"Steve Guttenberg","Steve Guttenberg","Marissa Jaret Winokur",1,1,1,2.40370085030933,2.01108041719978,1.19522860933439
+6,4,"percentage",9,1,"Adam Carolla","Adam Carolla","Adam Carolla",1,0,0.01333333334,4.56585634923642,0.0149071198470172,306.286955233007
+6,4,"rank",9,1,"Adam Carolla","Adam Carolla","Adam Carolla",1,0,1,1.73205080756888,1.73205080756888,1
+6,5,"percentage",8,1,"Priscilla Presley","Priscilla Presley","Priscilla Presley",1,0,0.00510204089999999,5.69239074078891,0.0144307506306879,394.46255336737
+6,5,"rank",8,1,"Priscilla Presley","Priscilla Presley","Priscilla Presley",1,0,1,1.68501801601221,1.68501801601221,1
+6,6,"percentage",7,1,"Marlee Matlin","Marlee Matlin","Marlee Matlin",1,0,0.0166666666,7.13529919420677,0.0165782487236644,430.401263314477
+6,6,"rank",7,1,"Marlee Matlin","Marlee Matlin","Marlee Matlin",1,0,1,1.95180014589707,1.79947082168487,1.08465228909328
+6,7,"percentage",6,1,"Shannon Elizabeth","Shannon Elizabeth","Cristian de la Fuente",1,1,0.0161812298,9.41775543368798,0.010182610185481,924.886179686657
+6,7,"rank",6,1,"Shannon Elizabeth","Shannon Elizabeth","Cristian de la Fuente",1,1,1,1.87082869338697,1.47196014438797,1.27097781860449
+6,8,"percentage",5,1,"Mario","Mario","Marissa Jaret Winokur",1,1,0.0074906367,12.8044539403407,0.0101192929650356,1265.35065093806
+6,8,"rank",5,1,"Mario","Mario","Marissa Jaret Winokur",1,1,1,1.58113883008419,1.58113883008419,1
+6,9,"percentage",4,1,"Marissa Jaret Winokur","Marissa Jaret Winokur","Marissa Jaret Winokur",1,0,0.0136363636,17.087727495622,0.00981930406745539,1740.21777696616
+6,9,"rank",4,1,"Marissa Jaret Winokur","Marissa Jaret Winokur","Marissa Jaret Winokur",1,0,1,1.29099444873581,1.29099444873581,1
+7,1,"percentage",13,2,"Jeffrey Ross | Ted McGinley","Jeffrey Ross","Jeffrey Ross",0,0,0.01587301587,3.35818099300553,0.0125788498993627,266.970432104104
+7,1,"rank",13,2,"Jeffrey Ross | Ted McGinley","Jeffrey Ross","Jeffrey Ross",0,0,1,3.15822085585524,2.78733398953745,1.13306150885037
+7,2,"percentage",11,2,"Kim Kardashian | Misty May-Treanor","Kim Kardashian","Cloris Leachman",0,1,0.00452488688000001,5.30323660080154,0.013939963393941,380.434040673779
+7,2,"rank",11,2,"Kim Kardashian | Misty May-Treanor","Kim Kardashian","Cloris Leachman",0,1,1,2.52262489554756,2.34326889001435,1.07654094086151
+7,3,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+7,3,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+7,4,"percentage",9,1,"Rocco DiSpirito","Rocco DiSpirito","Rocco DiSpirito",1,0,0.00985221675,4.47397340213389,0.0128247121034522,348.855659764057
+7,4,"rank",9,1,"Rocco DiSpirito","Rocco DiSpirito","Rocco DiSpirito",1,0,1,1.73205080756888,1.73205080756888,1
+7,5,"percentage",8,1,"Toni Braxton","Toni Braxton","Cloris Leachman | Lance Bass",1,1,0,6.15795020126507,0.0168836259038491,364.729130835645
+7,5,"rank",8,1,"Toni Braxton","Toni Braxton","Cloris Leachman | Lance Bass",1,1,0,2.26384628453435,1.8516401995451,1.2226167292601
+7,6,"percentage",7,1,"Cloris Leachman","Cloris Leachman","Cloris Leachman",1,0,0.0375,7.29423333152106,0.0251113591257593,290.475449576069
+7,6,"rank",7,1,"Cloris Leachman","Cloris Leachman","Cloris Leachman",1,0,1,1.79947082168487,1.71824938596845,1.04726987617729
+7,7,"percentage",6,1,"Susan Lucci","Susan Lucci","Warren Sapp",1,1,0.00680272099999998,11.2139737936891,0.0214042622216939,523.913119617988
+7,7,"rank",6,1,"Susan Lucci","Susan Lucci","Warren Sapp",1,1,1,1.4142135623731,1.47196014438797,0.960768922830523
+7,8,"percentage",5,1,"Maurice Greene","Maurice Greene","Cody Linley | Maurice Greene",1,1,0,13.1620430061153,0.0130063717338305,1011.96884692138
+7,8,"rank",5,1,"Maurice Greene","Maurice Greene","Cody Linley | Maurice Greene",1,1,0,1.58113883008419,1.30384048104053,1.21267812518166
+7,9,"percentage",4,1,"Cody Linley","Cody Linley","Cody Linley",1,0,0.0149253731,21.7465709133317,0.023467614781884,926.663025426816
+7,9,"rank",4,1,"Cody Linley","Cody Linley","Cody Linley",1,0,1,0.957427107756338,0.816496580927726,1.17260393995586
+8,1,"percentage",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+8,1,"rank",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+8,2,"percentage",13,1,"Belinda Carlisle","Belinda Carlisle","Steve-O",1,1,0.01132075472,2.56473912660037,0.0142481742765208,180.004755474302
+8,2,"rank",13,1,"Belinda Carlisle","Belinda Carlisle","Steve-O",1,1,1,2.82842712474619,2.43636972479495,1.16091867993649
+8,3,"percentage",12,1,"Denise Richards","Denise Richards","Steve Wozniak",1,1,0.01968503937,3.48969034107485,0.0218774351649929,159.510944256339
+8,3,"rank",12,1,"Denise Richards","Denise Richards","Steve Wozniak",1,1,1,2.61116483933547,2.80016233295663,0.932504808240314
+8,4,"percentage",11,2,"Holly Madison | Steve Wozniak","Steve Wozniak","Steve Wozniak",0,0,0.01239669421,18.3639253638458,0.0244466106574758,751.184923797612
+8,4,"rank",11,2,"Holly Madison | Steve Wozniak","Steve Wozniak","Steve Wozniak",0,0,1,2.53341307689485,2.46797672009059,1.02651417100963
+8,5,"percentage",9,1,"David Alan Grier","David Alan Grier","Steve-O",1,1,0.00952380953,5.06334567456161,0.0164957219721727,306.949018848837
+8,5,"rank",9,1,"David Alan Grier","David Alan Grier","Steve-O",1,1,1,2.34520787991171,2.4381231397213,0.961890661592997
+8,6,"percentage",8,1,"Steve-O","Steve-O","Steve-O",1,0,0.01075268817,6.66982474996519,0.0234789498611639,284.076791739209
+8,6,"rank",8,1,"Steve-O","Steve-O","Steve-O",1,0,1,2,2.03100960115899,0.984731927834662
+8,7,"percentage",7,1,"Lawrence Taylor","Lawrence Taylor","Lawrence Taylor",1,0,0.0164835165,6.83363199489328,0.0148791912013883,459.274425766884
+8,7,"rank",7,1,"Lawrence Taylor","Lawrence Taylor","Lawrence Taylor",1,0,1,1.71824938596845,1.71824938596845,1
+8,8,"percentage",6,1,"Chuck Wicks","Chuck Wicks","Melissa Rycroft",1,1,0.0160256411,9.67633854118771,0.0112864210811855,857.343392700297
+8,8,"rank",6,1,"Chuck Wicks","Chuck Wicks","Melissa Rycroft",1,1,1,1.47196014438797,1.4142135623731,1.04083299973307
+8,9,"percentage",5,1,"Lil' Kim","Lil' Kim","Ty Murray",1,1,0.0224719101,17.236127673142,0.0170812797772383,1009.06535680717
+8,9,"rank",5,1,"Lil' Kim","Lil' Kim","Ty Murray",1,1,1,1.14017542509914,1.14017542509914,1
+8,10,"percentage",4,1,"Ty Murray","Ty Murray","Ty Murray",1,0,0.0319634703,18.7708487873422,0.0227929667009381,823.536884585089
+8,10,"rank",4,1,"Ty Murray","Ty Murray","Ty Murray",1,0,1,1.29099444873581,1.29099444873581,1
+9,1,"percentage",16,2,"Ashley Hamiliton | Macy Gray","Ashley Hamiliton | Macy Gray","Ashley Hamiliton | Macy Gray",1,0,0,15.0696903438941,0.013122138659416,1148.41724622995
+9,1,"rank",16,2,"Ashley Hamiliton | Macy Gray","Ashley Hamiliton | Macy Gray","Ashley Hamiliton | Macy Gray",1,0,0,2.73252020425589,3.4928498393146,0.782318258717958
+9,2,"percentage",14,1,"Kathy Ireland","Kathy Ireland","Kathy Ireland | Tom DeLay",1,1,0,2.15383272653955,0.0105048979057239,205.031285964804
+9,2,"rank",14,1,"Kathy Ireland","Kathy Ireland","Kathy Ireland | Tom DeLay",1,1,0,1.82323224636244,1.67233468441676,1.0902316763216
+9,3,"percentage",13,2,"Debi Mazar | Tom DeLay","Tom DeLay","Michael Irvin",0,1,0.00387596899000001,10.1486242186147,0.0149987274756462,676.632349983912
+9,3,"rank",13,2,"Debi Mazar | Tom DeLay","Debi Mazar | Tom DeLay","Michael Irvin",1,1,1,2.71982276948993,2.75727476007817,0.986417026286068
+9,4,"percentage",11,1,"Chuck Liddell","Chuck Liddell","Louie Vito | Michael Irvin",1,1,0,3.6659972613229,0.0189362631898296,193.596657617848
+9,4,"rank",11,1,"Chuck Liddell","Chuck Liddell","Louie Vito | Michael Irvin",1,1,0,2.46429041972071,2.61811868610754,0.941244731492471
+9,5,"percentage",10,1,"Natalie Coughlin","Natalie Coughlin","Michael Irvin",1,1,0.00413223141000001,3.74739310260663,0.0102707172751627,364.861869157747
+9,5,"rank",10,1,"Natalie Coughlin","Natalie Coughlin","Michael Irvin",1,1,1,2.17050941281329,1.87379590967403,1.15834889040338
+9,6,"percentage",9,2,"Louie Vito | Melissa Joan Hart","Melissa Joan Hart","Michael Irvin",0,1,0.00769271894,33.1012807714995,0.0196536266966074,1684.23270078766
+9,6,"rank",9,2,"Louie Vito | Melissa Joan Hart","Louie Vito | Melissa Joan Hart","Michael Irvin",1,1,1,2.73861278752583,2.73861278752583,1
+9,7,"percentage",7,2,"Mark Dacascos | Michael Irvin","Mark Dacascos","Mark Dacascos",0,0,0.0113960114,15.6848818061477,0.0116807462289588,1342.79792563782
+9,7,"rank",7,2,"Mark Dacascos | Michael Irvin","Mark Dacascos","Mark Dacascos",0,0,1,1.79947082168487,1.71824938596845,1.04726987617729
+9,8,"percentage",5,1,"Aaron Carter","Aaron Carter","Aaron Carter | Donny Osmond",1,1,0,13.0538588558931,0.0144333361783606,904.424222825507
+9,8,"rank",5,1,"Aaron Carter","Aaron Carter","Aaron Carter | Donny Osmond",1,1,0,1.58113883008419,1.30384048104053,1.21267812518166
+9,9,"percentage",4,1,"Joanna Krupa","Joanna Krupa","Donny Osmond",1,1,0.012498793,22.4465310088658,0.0171164458500348,1311.40139755241
+9,9,"rank",4,1,"Joanna Krupa","Joanna Krupa","Donny Osmond",1,1,1,1.29099444873581,1.29099444873581,1
+10,1,"percentage",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+10,1,"rank",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+10,2,"percentage",11,1,"Shannen Doherty","Shannen Doherty","Buzz Aldrin",1,1,0.01363636363,3.85967659080845,0.0203278907063121,189.870983004152
+10,2,"rank",11,1,"Shannen Doherty","Shannen Doherty","Buzz Aldrin",1,1,1,3.06000594176488,2.87623491264661,1.06389291372212
+10,3,"percentage",10,1,"Buzz Aldrin","Buzz Aldrin","Buzz Aldrin",1,0,0.00985221675,4.0731969732484,0.0187292917802961,217.47736225315
+10,3,"rank",10,1,"Buzz Aldrin","Buzz Aldrin","Buzz Aldrin",1,0,1,1.49443411809733,1.49443411809733,1
+10,4,"percentage",9,1,"Aiden Turner","Aiden Turner","Kate Gosselin",1,1,0.00269541779,5.16971752584755,0.0197510763185493,261.743585132745
+10,4,"rank",9,1,"Aiden Turner","Aiden Turner","Kate Gosselin",1,1,1,2.73861278752583,2.73861278752583,1
+10,5,"percentage",8,1,"Kate Gosselin","Kate Gosselin","Kate Gosselin",1,0,0.01734104049,6.76862683427634,0.0272767805789495,248.146104144708
+10,5,"rank",8,1,"Kate Gosselin","Kate Gosselin","Kate Gosselin",1,0,1,2.26384628453435,2.12132034355964,1.06718737290548
+10,6,"percentage",7,1,"Jake Pavelka","Jake Pavelka","Jake Pavelka",1,0,0.00478422660000001,7.92651660326887,0.0198106571944302,400.113763287844
+10,6,"rank",7,1,"Jake Pavelka","Jake Pavelka","Jake Pavelka",1,0,1,2.16024689946929,2.16024689946929,1
+10,7,"percentage",6,1,"Pamela Anderson","Pamela Anderson","Niecy Nash",1,1,0.0064308682,8.57049105850586,0.00624048299853383,1373.36982738667
+10,7,"rank",6,1,"Pamela Anderson","Pamela Anderson","Niecy Nash",1,1,1,1.47196014438797,1.211060141639,1.21543108701099
+10,8,"percentage",5,1,"Niecy Nash","Niecy Nash","Niecy Nash",1,0,0.0079051383,17.0657546494174,0.0258583829807323,659.969908487064
+10,8,"rank",5,1,"Niecy Nash","Niecy Nash","Niecy Nash",1,0,1,1.14017542509914,1.14017542509914,1
+10,9,"percentage",4,1,"Chad Ochocinco","Chad Ochocinco","Chad Ochocinco",1,0,0.017699115,17.9727261065043,0.0146753309192137,1224.68966495151
+10,9,"rank",4,1,"Chad Ochocinco","Chad Ochocinco","Chad Ochocinco",1,0,1,0.816496580927726,0.957427107756338,0.852802865422442
+11,1,"percentage",12,1,"David Hasselhoff","David Hasselhoff","David Hasselhoff | Margaret Cho | The Situation",1,1,0,2.92214844370572,0.0148452663310486,196.840418928295
+11,1,"rank",12,1,"David Hasselhoff","David Hasselhoff","David Hasselhoff | Margaret Cho | The Situation",1,1,0,2.28963408483195,2.10878393795327,1.08576039660763
+11,2,"percentage",11,1,"Michael Bolton","Michael Bolton","Michael Bolton",1,0,0.02714932127,3.17152519290374,0.0149327499515828,212.387216231903
+11,2,"rank",11,1,"Michael Bolton","Michael Bolton","Michael Bolton",1,0,1,1.91643608626202,1.81408629643385,1.05641947135005
+11,3,"percentage",10,1,"Margaret Cho","Margaret Cho","Margaret Cho",1,0,0.00452488688000001,3.78782752758243,0.0119622202506725,316.649204596404
+11,3,"rank",10,1,"Margaret Cho","Margaret Cho","Margaret Cho",1,0,1,1.50554530541816,1.54919333848297,0.97182531580755
+11,4,"percentage",9,1,"The Situation","The Situation","The Situation",1,0,0.01117318436,5.29776447153861,0.0247004532483568,214.480455814754
+11,4,"rank",9,1,"The Situation","The Situation","The Situation",1,0,1,2.73861278752583,2.73861278752583,1
+11,5,"percentage",8,1,"Florence Henderson","Florence Henderson","Bristol Palin",1,1,0.010989011,6.29532889433578,0.0160190986282315,392.988959019275
+11,5,"rank",8,1,"Florence Henderson","Florence Henderson","Bristol Palin",1,1,1,2,2.03100960115899,0.984731927834662
+11,6,"percentage",7,1,"Audrina Patridge","Audrina Patridge","Kurt Warner",1,1,0.0289851222,9.07585043129354,0.0204687701020658,443.399890957667
+11,6,"rank",7,1,"Audrina Patridge","Audrina Patridge","Kurt Warner",1,1,1,2.16024689946929,2.16024689946929,1
+11,7,"percentage",6,1,"Rick Fox","Rick Fox","Bristol Palin",1,1,0.00479616299999999,8.78874672521226,0.00769631006479993,1141.94291176089
+11,7,"rank",6,1,"Rick Fox","Rick Fox","Bristol Palin",1,1,1,1.47196014438797,1.63299316185545,0.901387818865997
+11,8,"percentage",5,1,"Kurt Warner","Kurt Warner","Bristol Palin",1,1,0.00377358489999999,16.4089094804518,0.0190556696664393,861.103795756442
+11,8,"rank",5,1,"Kurt Warner","Kurt Warner","Bristol Palin",1,1,1,1.14017542509914,1.30384048104053,0.874474632195206
+11,9,"percentage",4,1,"Brandy","Brandy","Bristol Palin",1,1,0.0175438596,22.0344246131841,0.0129119310549692,1706.516594565
+11,9,"rank",4,1,"Brandy","Brandy","Bristol Palin",1,1,1,1.29099444873581,1.29099444873581,1
+12,1,"percentage",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+12,1,"rank",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+12,2,"percentage",11,1,"Mike Catherwood","Mike Catherwood","Mike Catherwood | Sugar Ray Leonard | Wendy Williams",1,1,0,3.24540573421085,0.011578282072329,280.301146054048
+12,2,"rank",11,1,"Mike Catherwood","Mike Catherwood","Mike Catherwood | Sugar Ray Leonard | Wendy Williams",1,1,0,2.21153998175685,2.11057941204435,1.04783547547956
+12,3,"percentage",10,1,"Wendy Williams","Wendy Williams","Wendy Williams",1,0,0.02336448599,3.69412948709507,0.0136148120739028,271.3316546011
+12,3,"rank",10,1,"Wendy Williams","Wendy Williams","Wendy Williams",1,0,1,1.33749350984926,1.31656117720877,1.01589924798244
+12,4,"percentage",9,1,"Sugar Ray Leonard","Sugar Ray Leonard","Kendra Wilkinson",1,1,0.01456310682,4.70549287110901,0.0117522969536426,400.389208141184
+12,4,"rank",9,1,"Sugar Ray Leonard","Sugar Ray Leonard","Kendra Wilkinson",1,1,1,1.50923085635624,1.56347191994114,0.965307299163423
+12,5,"percentage",8,1,"Petra Nemcova","Petra Nemcova","Kendra Wilkinson | Petra Nemcova | Ralph Macchio",1,1,0,5.55830054073785,0.0112764306482852,492.913113564272
+12,5,"rank",8,1,"Petra Nemcova","Petra Nemcova","Kendra Wilkinson | Petra Nemcova | Ralph Macchio",1,1,0,1.38873014965883,1.16496474502144,1.19207912135854
+12,6,"percentage",7,1,"Chris Jericho","Chris Jericho","Chris Jericho",1,0,0.0111111111,6.77066604566997,0.0123037206107395,550.294196355537
+12,6,"rank",7,1,"Chris Jericho","Chris Jericho","Chris Jericho",1,0,1,1.79947082168487,1.95180014589707,0.921954445729289
+12,7,"percentage",6,1,"Kendra Wilkinson","Kendra Wilkinson","Kirstie Alley | Romeo",1,1,0,8.70729460120705,0.00758020700217464,1148.68823486075
+12,7,"rank",6,1,"Kendra Wilkinson","Kendra Wilkinson","Kirstie Alley | Romeo",1,1,0,1.211060141639,1.37840487520902,0.878595370213959
+12,8,"percentage",5,1,"Romeo","Romeo","Ralph Macchio",1,1,0.0230769231,15.110835220162,0.0135982073299666,1111.23730161563
+12,8,"rank",5,1,"Romeo","Romeo","Ralph Macchio",1,1,1,1.58113883008419,1.58113883008419,1
+12,9,"percentage",4,1,"Ralph Macchio","Ralph Macchio","Ralph Macchio",1,0,0.0255319149,29.0902090955153,0.0454841666855735,639.567814809324
+12,9,"rank",4,1,"Ralph Macchio","Ralph Macchio","Ralph Macchio",1,0,1,1.29099444873581,1.29099444873581,1
+13,1,"percentage",12,1,"Metta World Peace (Ron)","Metta World Peace (Ron)","Metta World Peace (Ron)",1,0,0.00460829493000001,2.8136835136737,0.0124986445057259,225.119092905209
+13,1,"rank",12,1,"Metta World Peace (Ron)","Metta World Peace (Ron)","Metta World Peace (Ron)",1,0,1,2.72474630456533,2.7122058561364,1.00462370818961
+13,2,"percentage",11,1,"Elisabetta Canalis","Elisabetta Canalis","Chaz Bono",1,1,0.00448430493,3.17979342747929,0.0087624073687828,362.890390009452
+13,2,"rank",11,1,"Elisabetta Canalis","Elisabetta Canalis","Chaz Bono",1,1,1,1.81408629643385,1.5015143870591,1.20817110516468
+13,3,"percentage",10,1,"Kristin Cavallari","Kristin Cavallari","Chaz Bono",1,1,0.01265822785,3.89811392151356,0.0110834814706703,351.704825945618
+13,3,"rank",10,1,"Kristin Cavallari","Kristin Cavallari","Chaz Bono",1,1,1,1.79195734076208,1.47572957474524,1.21428571428571
+13,4,"percentage",9,1,"Chynna Phillips","Chynna Phillips","Carson Kressley",1,1,0.00478468900000001,4.6871164401869,0.0139039838848471,337.106003502711
+13,4,"rank",9,1,"Chynna Phillips","Chynna Phillips","Carson Kressley",1,1,1,1.98606254796883,1.64147630029935,1.20992459507739
+13,5,"percentage",8,1,"Carson Kressley","Carson Kressley","Carson Kressley",1,0,0.0106382979,5.59352594709798,0.0147737249859195,378.613108909842
+13,5,"rank",8,1,"Carson Kressley","Carson Kressley","Carson Kressley",1,0,1,1.60356745147455,1.66904592079256,0.960768922830523
+13,6,"percentage",7,1,"Chaz Bono","Chaz Bono","Chaz Bono",1,0,0.0060240964,8.38491759202666,0.0240245630842887,349.014363449969
+13,6,"rank",7,1,"Chaz Bono","Chaz Bono","Chaz Bono",1,0,1,1.79947082168487,1.95180014589707,0.921954445729289
+13,7,"percentage",6,1,"David Arquette","David Arquette","Nancy Grace",1,1,0.0102389078,9.41051476574703,0.0108823244825461,864.752266929766
+13,7,"rank",6,1,"David Arquette","David Arquette","Nancy Grace",1,1,1,1.87082869338697,1.87082869338697,1
+13,8,"percentage",5,1,"Nancy Grace","Nancy Grace","Nancy Grace",1,0,0.027027027,12.9985911592642,0.0219092833443461,593.29148082877
+13,8,"rank",5,1,"Nancy Grace","Nancy Grace","Nancy Grace",1,0,1,1.14017542509914,1.14017542509914,1
+13,9,"percentage",4,1,"Hope Solo","Hope Solo","Hope Solo",1,0,0.0295376773,27.1704110705494,0.0351970788553646,771.950740065697
+13,9,"rank",4,1,"Hope Solo","Hope Solo","Hope Solo",1,0,1,1.29099444873581,1.29099444873581,1
+14,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+14,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+14,2,"percentage",12,1,"Martina Navratilova","Martina Navratilova","Martina Navratilova",1,0,0.00743494423999999,2.75205333083597,0.0108043386461727,254.717426115743
+14,2,"rank",12,1,"Martina Navratilova","Martina Navratilova","Martina Navratilova",1,0,1,2.63283462864992,2.74689907813421,0.958475194668689
+14,3,"percentage",11,1,"Jack Wagner","Jack Wagner","Gavin DeGraw | Gladys Knight | Jack Wagner | Melissa Gilbert | Sherri Sheperd",1,1,0,3.09086428963529,0.00646095739112446,478.391065367691
+14,3,"rank",11,1,"Jack Wagner","Jack Wagner","Gavin DeGraw | Gladys Knight | Jack Wagner | Melissa Gilbert | Sherri Sheperd",1,1,0,2.19089023002066,1.80906806746658,1.211060141639
+14,4,"percentage",10,1,"Sherri Sheperd","Sherri Sheperd","Gladys Knight",1,1,0.00429184549,3.74689739721313,0.0101260877509989,370.024187953881
+14,4,"rank",10,1,"Sherri Sheperd","Sherri Sheperd","Gladys Knight",1,1,1,2.00277585143997,1.9436506316151,1.03041967463862
+14,5,"percentage",9,1,"Gavin DeGraw","Gavin DeGraw","Gavin DeGraw",1,0,0.00892857143,4.73590643488014,0.0160099961256838,295.809342969337
+14,5,"rank",9,1,"Gavin DeGraw","Gavin DeGraw","Gavin DeGraw",1,0,1,2,2.185812841434,0.914991421995628
+14,6,"percentage",8,1,"Gladys Knight","Gladys Knight","Gladys Knight",1,0,0.0155031428,6.00135019471285,0.0197364497005075,304.074455425411
+14,6,"rank",8,1,"Gladys Knight","Gladys Knight","Gladys Knight",1,0,1,2.44948974278318,2.44948974278318,1
+14,7,"percentage",7,1,"Jaleel White","Jaleel White","Melissa Gilbert",1,1,0.0108991826,6.80590401916353,0.00830312533869423,819.679788217414
+14,7,"rank",7,1,"Jaleel White","Jaleel White","Melissa Gilbert",1,1,1,1.71824938596845,1.71824938596845,1
+14,8,"percentage",6,2,"Melissa Gilbert | Roshon Fegan","Melissa Gilbert","Melissa Gilbert",0,0,0.0061162079,11.0507538468779,0.00662981141769537,1666.82777995505
+14,8,"rank",6,2,"Melissa Gilbert | Roshon Fegan","Melissa Gilbert","Melissa Gilbert",0,0,1,1.47196014438797,1.4142135623731,1.04083299973307
+14,9,"percentage",4,1,"Maria Menounos","Maria Menounos","Katherine Jenkins",1,1,0.00434782610000001,17.0792951537183,0.00561301930752887,3042.80000084972
+14,9,"rank",4,1,"Maria Menounos","Donald Driver | Katherine Jenkins | Maria Menounos | William Levy","Katherine Jenkins",1,1,1,1.29099444873581,1.29099444873581,1
+15,1,"percentage",13,1,"Pamela Anderson","Pamela Anderson","Pamela Anderson",1,0,0.00723327305,2.3523198847063,0.00721876878400952,325.861646921977
+15,1,"rank",13,1,"Pamela Anderson","Pamela Anderson","Pamela Anderson",1,0,1,2.39390251070699,2.65783794918023,0.900695436095099
+15,2,"percentage",12,1,"Joey Fatone","Joey Fatone","Bristol Palin",1,1,0.01086956522,2.7399083781842,0.00791542479689501,346.147989335833
+15,2,"rank",12,1,"Joey Fatone","Joey Fatone","Bristol Palin",1,1,1,2.96443566094439,2.80016233295663,1.05866564450723
+15,3,"percentage",11,2,"Drew Lachey | Helio Castroneves","Drew Lachey","Bristol Palin",0,1,0.00539568345000001,3.40771209459685,0.00491659884406643,693.103546308122
+15,3,"rank",11,2,"Drew Lachey | Helio Castroneves","Drew Lachey","Bristol Palin",0,1,1,2.11488233070478,1.61807966991178,1.30703226177984
+15,4,"percentage",9,1,"Bristol Palin","Bristol Palin","Kirstie Alley",1,1,0.00622083981,4.4892769924338,0.00993117887322824,452.038680376171
+15,4,"rank",9,1,"Bristol Palin","Bristol Palin","Kirstie Alley",1,1,1,2.4381231397213,2.57120810342359,0.948240298587624
+15,5,"percentage",8,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+15,5,"rank",8,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+15,6,"percentage",8,1,"Sabrina Bryan","Sabrina Bryan","Emmitt Smith",1,1,0.00221238930000001,5.18024680729007,0.00614482367112503,843.026111820332
+15,6,"rank",8,1,"Sabrina Bryan","Sabrina Bryan","Emmitt Smith",1,1,1,2.03100960115899,1.83225076262581,1.10847796741988
+15,7,"percentage",7,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+15,7,"rank",7,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+15,8,"percentage",7,2,"Gilles Marini | Kirstie Alley","Kirstie Alley","Kirstie Alley",0,0,0.0117088039,8.47133850821812,0.00745247370462634,1136.71498135703
+15,8,"rank",7,2,"Gilles Marini | Kirstie Alley","Kirstie Alley","Kirstie Alley",0,0,1,2.16024689946929,1.79947082168487,1.20049009599756
+15,9,"percentage",5,2,"Apolo Anton Ohno | Emmitt Smith","Emmitt Smith","Emmitt Smith",0,0,0.0007872357,17.0911070342596,0.00778415224052851,2195.62856765237
+15,9,"rank",5,2,"Apolo Anton Ohno | Emmitt Smith","Emmitt Smith","Emmitt Smith",0,0,1,1.58113883008419,1.58113883008419,1
+16,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+16,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+16,2,"percentage",12,1,"Dorothy Hamill","Dorothy Hamill","Dorothy Hamill",1,0,0.00409836065,2.89122132848936,0.0150667864457854,191.893695373781
+16,2,"rank",12,1,"Dorothy Hamill","Dorothy Hamill","Dorothy Hamill",1,0,1,1.9227505550564,1.88092498199125,1.02223670452868
+16,3,"percentage",11,1,"Wynonna Judd","Wynonna Judd","Wynonna Judd",1,0,0.00425532638999999,3.40065844031936,0.0160658575953396,211.669898113988
+16,3,"rank",11,1,"Wynonna Judd","Wynonna Judd","Wynonna Judd",1,0,1,1.84390889145858,1.91168654714769,0.964545622926395
+16,4,"percentage",10,1,"Lisa Vanderpump","Lisa Vanderpump","Lisa Vanderpump | Victor Ortiz",1,1,0,3.95608686042682,0.0147614247284278,268.00169585312
+16,4,"rank",10,1,"Lisa Vanderpump","Lisa Vanderpump","Lisa Vanderpump | Victor Ortiz",1,1,0,2.27303028283098,2.14993539954628,1.05725515441565
+16,5,"percentage",9,1,"D. L. Hughley","D. L. Hughley","Andy Dick | D. L. Hughley",1,1,0,5.08304165901544,0.018803550450173,270.323504727729
+16,5,"rank",9,1,"D. L. Hughley","D. L. Hughley","Andy Dick | D. L. Hughley",1,1,0,2.4381231397213,2.185812841434,1.11543087930702
+16,6,"percentage",8,1,"Victor Ortiz","Victor Ortiz","Victor Ortiz",1,0,0.00795755960000001,5.50054744461542,0.0127160992811471,432.565625904678
+16,6,"rank",8,1,"Victor Ortiz","Victor Ortiz","Victor Ortiz",1,0,1,2.03100960115899,2,1.0155048005795
+16,7,"percentage",7,1,"Andy Dick","Andy Dick","Andy Dick",1,0,0.03804347825,7.61563713977468,0.0269399869277713,282.688969381943
+16,7,"rank",7,1,"Andy Dick","Andy Dick","Andy Dick",1,0,1,2.16024689946929,2.16024689946929,1
+16,8,"percentage",6,1,"Sean Lowe","Sean Lowe","Sean Lowe",1,0,0.0192926045,9.5081437311769,0.0191221480143762,497.231991093709
+16,8,"rank",6,1,"Sean Lowe","Sean Lowe","Sean Lowe",1,0,1,1.87082869338697,1.87082869338697,1
+16,9,"percentage",5,1,"Ingo Rademacher","Ingo Rademacher","Ingo Rademacher",1,0,0.0141843972,11.8184795238983,0.0121812511219675,970.218855646534
+16,9,"rank",5,1,"Ingo Rademacher","Ingo Rademacher","Ingo Rademacher",1,0,1,1.14017542509914,1.30384048104053,0.874474632195206
+17,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+17,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+17,2,"percentage",12,1,"Keyshawn Johnson","Keyshawn Johnson","Bill Nye",1,1,0.00375939849,2.81757403719838,0.0114290810647976,246.526734846313
+17,2,"rank",12,1,"Keyshawn Johnson","Keyshawn Johnson","Bill Nye",1,1,1,2.42462118253303,2.57464325272219,0.941730929117836
+17,3,"percentage",11,1,"Bill Nye","Bill Nye","Bill Nye | Valerie Harper",1,1,0,3.38971390292431,0.0148625052244975,228.071502867305
+17,3,"rank",11,1,"Bill Nye","Bill Nye","Bill Nye | Valerie Harper",1,1,0,1.75809814598307,1.6292775867069,1.07906605990729
+17,4,"percentage",10,1,"Valerie Harper","Valerie Harper","Valerie Harper",1,0,0.01265822785,3.74598315508896,0.0125877079117857,297.590568619857
+17,4,"rank",10,1,"Valerie Harper","Valerie Harper","Valerie Harper",1,0,1,0.948683298050514,0.994428926011753,0.953998092005724
+17,5,"percentage",9,1,"Christina Milian","Christina Milian","Leah Remini",1,1,0.00851063832,4.41947566907429,0.00836157880915928,528.545597660718
+17,5,"rank",9,1,"Christina Milian","Christina Milian","Leah Remini",1,1,1,1.50923085635624,1.33333333333333,1.13192314226718
+17,6,"percentage",8,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+17,6,"rank",8,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+17,7,"percentage",8,1,"Nicole ""Snooki"" Polizzi","Nicole ""Snooki"" Polizzi","Bill Engvall",1,1,0.00677200900000001,5.30537445609434,0.00713194792066831,743.888558232375
+17,7,"rank",8,1,"Nicole ""Snooki"" Polizzi","Nicole ""Snooki"" Polizzi","Bill Engvall",1,1,1,1.66904592079256,1.40788595317336,1.18549795672764
+17,8,"percentage",7,1,"Brant Daugherty","Brant Daugherty","Bill Engvall",1,1,0.00520833330000001,7.31158117580878,0.0119743132020883,610.605472932982
+17,8,"rank",7,1,"Brant Daugherty","Brant Daugherty","Bill Engvall",1,1,1,1.3451854182691,1.51185789203691,0.889756521002609
+17,9,"percentage",6,1,"Elizabeth Berkley Lauren","Elizabeth Berkley Lauren","Bill Engvall",1,1,0.0285714286,11.9653402884451,0.0179301857168791,667.329411829863
+17,9,"rank",6,1,"Elizabeth Berkley Lauren","Elizabeth Berkley Lauren","Bill Engvall",1,1,1,1.4142135623731,1.4142135623731,1
+17,10,"percentage",5,1,"Leah Remini","Leah Remini","Bill Engvall",1,1,0.0142857143,18.3038548630819,0.0217593517422946,841.194860943577
+17,10,"rank",5,1,"Leah Remini","Leah Remini","Bill Engvall",1,1,1,1.58113883008419,1.58113883008419,1
+18,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,2,"percentage",11,2,"Billy Dee Williams | Sean Avery","Billy Dee Williams","Billy Dee Williams",0,0,0.02459016393,4.2210310201127,0.0121325572158432,347.909426266763
+18,2,"rank",11,2,"Billy Dee Williams | Sean Avery","Billy Dee Williams | Sean Avery","Billy Dee Williams",1,1,1,1.70026735865542,1.4709304414677,1.15591282274292
+18,3,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,3,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,4,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,4,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+18,5,"percentage",9,1,"Cody Simpson","Cody Simpson","Drew Carey",1,1,0.01659751034,4.67479028646779,0.0109345700569587,427.523922944987
+18,5,"rank",9,1,"Cody Simpson","Cody Simpson","Drew Carey",1,1,1,1.90029237516523,1.90029237516523,1
+18,6,"percentage",8,1,"Drew Carey","Drew Carey","Candace Cameron Bure | Drew Carey",1,1,0,5.42416569616605,0.0101633245319688,533.699940320149
+18,6,"rank",8,1,"Drew Carey","Drew Carey","Candace Cameron Bure | Drew Carey",1,1,0,2,1.83225076262581,1.09155364581963
+18,7,"percentage",7,1,"NeNe Leakes","NeNe Leakes","NeNe Leakes",1,0,0.0079051383,6.48064841057449,0.00762977981371404,849.38865456195
+18,7,"rank",7,1,"NeNe Leakes","NeNe Leakes","NeNe Leakes",1,0,1,2.16024689946929,2.16024689946929,1
+18,8,"percentage",6,1,"Danica McKellar","Danica McKellar","Candace Cameron Bure | James Maslow | Meryl Davis",1,1,0,8.85282363754331,0.00870081484771853,1017.47063838103
+18,8,"rank",6,1,"Danica McKellar","Danica McKellar","Candace Cameron Bure | James Maslow | Meryl Davis",1,1,0,0.816496580927726,0.983192080250175,0.8304547985374
+18,9,"percentage",5,1,"Charlie White","Charlie White","Candace Cameron Bure",1,1,0.0104712042,12.2775701878716,0.00776565287461098,1581.00939948164
+18,9,"rank",5,1,"Charlie White","Charlie White","Candace Cameron Bure",1,1,1,1.58113883008419,1.14017542509914,1.38675049056307
+19,1,"percentage",13,1,"Lolo Jones","Lolo Jones","Betsey Johnson",1,1,0.00537634409000001,2.49814284724414,0.0125386471163698,199.23543776766
+19,1,"rank",13,1,"Lolo Jones","Lolo Jones","Betsey Johnson",1,1,1,2.62873665669584,2.81707249390168,0.933144838262577
+19,2,"percentage",12,1,"Tavis Smiley","Tavis Smiley","Michael Waltrip",1,1,0.01104972376,2.74994573528151,0.00864242701538226,318.19137499073
+19,2,"rank",12,1,"Tavis Smiley","Tavis Smiley","Michael Waltrip",1,1,1,2.60971378902095,2.24957908520818,1.1600898168821
+19,3,"percentage",11,1,"Randy Couture","Randy Couture","Randy Couture",1,0,0.00566572238,3.24143185737548,0.0127607455034907,254.015868938754
+19,3,"rank",11,1,"Randy Couture","Randy Couture","Randy Couture",1,0,1,1.89736659610103,1.96329963442809,0.966417230884748
+19,4,"percentage",10,1,"Betsey Johnson","Betsey Johnson","Jonathan Bennett",1,1,0.003125,4.30994765980551,0.0181022366635237,238.089233939258
+19,4,"rank",10,1,"Betsey Johnson","Betsey Johnson","Jonathan Bennett",1,1,1,3.02765035409749,2.60128173535022,1.16390712814883
+19,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+19,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+19,6,"percentage",9,1,"Jonathan Bennett","Jonathan Bennett","Antonio Sabato Jr. | Tommy Chong",1,1,0,4.67551401516773,0.0125529445208588,372.463528967135
+19,6,"rank",9,1,"Jonathan Bennett","Jonathan Bennett","Antonio Sabato Jr. | Tommy Chong",1,1,0,2.57120810342359,2.12785755580062,1.20835536966014
+19,7,"percentage",8,1,"Antonio Sabato Jr.","Antonio Sabato Jr.","Michael Waltrip",1,1,0.00580270790000001,5.67687918471089,0.0124040187132291,457.664513086908
+19,7,"rank",8,1,"Antonio Sabato Jr.","Antonio Sabato Jr.","Michael Waltrip",1,1,1,2.44948974278318,2.44948974278318,1
+19,8,"percentage",7,1,"Michael Waltrip","Michael Waltrip","Michael Waltrip",1,0,0.0161290323,8.99849568228551,0.0274329052986391,328.01832632477
+19,8,"rank",7,1,"Michael Waltrip","Michael Waltrip","Michael Waltrip",1,0,1,2.16024689946929,2.16024689946929,1
+19,9,"percentage",6,1,"Lea Thompson","Lea Thompson","Tommy Chong",1,1,0.0303738318,12.572812699422,0.0175259603617282,717.382239827354
+19,9,"rank",6,1,"Lea Thompson","Lea Thompson","Tommy Chong",1,1,1,1.47196014438797,1.63299316185545,0.901387818865997
+19,10,"percentage",5,1,"Tommy Chong","Tommy Chong","Tommy Chong",1,0,0.0328767123,11.4288172573939,0.0173275488195374,659.574956413198
+19,10,"rank",5,1,"Tommy Chong","Tommy Chong","Tommy Chong",1,0,1,1.58113883008419,1.58113883008419,1
+20,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+20,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+20,2,"percentage",12,1,"Redfoo","Redfoo","Chris Soules",1,1,0.0144092219,2.8073720497973,0.0101672228155783,276.119851086161
+20,2,"rank",12,1,"Redfoo","Redfoo","Chris Soules",1,1,1,1.64224532179869,1.77525072919719,0.925077959292746
+20,3,"percentage",11,1,"Charlotte McKinney","Charlotte McKinney","Charlotte McKinney | Patti LaBelle",1,1,0,3.37912969347782,0.0147355804764515,229.317718353742
+20,3,"rank",11,1,"Charlotte McKinney","Charlotte McKinney","Charlotte McKinney | Patti LaBelle",1,1,0,3.06000594176488,3.03315017762062,1.00885408323742
+20,4,"percentage",10,1,"Michael Sam","Michael Sam","Chris Soules",1,1,0.00307692307,3.85396161975472,0.0116264451802796,331.48237143815
+20,4,"rank",10,1,"Michael Sam","Michael Sam","Chris Soules",1,1,1,2.58198889747161,2.22111083319436,1.16247638743819
+20,5,"percentage",9,1,"Suzanne Somers","Suzanne Somers","Robert Herjavec",1,1,0.00952380953,5.30437915757644,0.019920476811682,266.27772054461
+20,5,"rank",9,1,"Suzanne Somers","Suzanne Somers","Robert Herjavec",1,1,1,2.02758751009941,1.66666666666667,1.21655250605964
+20,6,"percentage",8,1,"Patti LaBelle","Patti LaBelle","Robert Herjavec",1,1,0.00176678449999999,5.17615710592517,0.00548638694646959,943.454618937505
+20,6,"rank",8,1,"Patti LaBelle","Patti LaBelle","Robert Herjavec",1,1,1,2.03100960115899,1.77281052085584,1.14564392373896
+20,7,"percentage",7,1,"Willow Shields","Willow Shields","Chris Soules | Robert Herjavec",1,1,0,7.74105800543998,0.0151994825973961,509.297468241855
+20,7,"rank",7,1,"Willow Shields","Willow Shields","Chris Soules | Robert Herjavec",1,1,0,1.51185789203691,1.51185789203691,1
+20,8,"percentage",6,2,"Chris Soules | Robert Herjavec","Robert Herjavec","Robert Herjavec",0,0,0.00236406619999999,18.0806255409373,0.0197084302579409,917.405663683045
+20,8,"rank",6,2,"Chris Soules | Robert Herjavec","Robert Herjavec","Robert Herjavec",0,0,1,1.87082869338697,1.87082869338697,1
+20,9,"percentage",4,1,"Nastia Liukin","Nastia Liukin","Noah Galloway",1,1,0.00636942670000001,17.5323599874857,0.0060982618356703,2874.97658512043
+20,9,"rank",4,1,"Nastia Liukin","Nastia Liukin","Noah Galloway",1,1,1,1.29099444873581,0.957427107756338,1.34839972492648
+21,1,"percentage",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,1,"rank",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,2,"percentage",13,3,"Chaka Khan | Kim Zolciak-Biermann | Victor Espinoza","Chaka Khan","Chaka Khan",0,0,0.00554528651,8.16080232869045,0.0111810455826753,729.878280912774
+21,2,"rank",13,3,"Chaka Khan | Kim Zolciak-Biermann | Victor Espinoza","Chaka Khan","Chaka Khan",0,0,1,2.56455124279533,1.98067587532057,1.29478592370913
+21,3,"percentage",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,3,"rank",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,4,"percentage",10,1,"Gary Busey","Gary Busey","Gary Busey",1,0,0.00847457627000001,4.03884126359657,0.0174364964660653,231.631467448573
+21,4,"rank",10,1,"Gary Busey","Gary Busey","Gary Busey",1,0,1,2.25092573548455,2.40370085030933,0.936441710371274
+21,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,6,"percentage",9,1,"Paula Deen","Paula Deen","Paula Deen",1,0,0.01916932908,4.84358453986973,0.0188862064623889,256.461484179764
+21,6,"rank",9,1,"Paula Deen","Paula Deen","Paula Deen",1,0,1,1.87823794493077,1.96497102042527,0.955860379317085
+21,7,"percentage",8,1,"Hayes Grier","Hayes Grier","Alek Skarlatos",1,1,0.00226244340000001,5.10950848480931,0.00357723718062956,1428.33930958698
+21,7,"rank",8,1,"Hayes Grier","Hayes Grier","Alek Skarlatos",1,1,1,1.68501801601221,1.35620268186054,1.2424529449393
+21,8,"percentage",7,1,"Andy Grammer","Andy Grammer","Andy Grammer",1,0,0.00515568599999999,7.14849489676908,0.0150914693875171,473.677858213194
+21,8,"rank",7,1,"Andy Grammer","Andy Grammer","Andy Grammer",1,0,1,1.71824938596845,1.71824938596845,1
+21,9,"percentage",6,2,"Alexa PenaVega | Tamar Braxton","Tamar Braxton","Tamar Braxton",0,0,0.00607902739999999,15.0574455072922,0.013784342550634,1092.35862733255
+21,9,"rank",6,2,"Alexa PenaVega | Tamar Braxton","Tamar Braxton","Tamar Braxton",0,0,1,1.87082869338697,1.63299316185545,1.14564392373896
+21,10,"percentage",4,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+21,10,"rank",4,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+22,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+22,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+22,2,"percentage",12,1,"Geraldo Rivera","Geraldo Rivera","Geraldo Rivera",1,0,0.00847457627000001,2.79551776789767,0.0133180250532706,209.904828735184
+22,2,"rank",12,1,"Geraldo Rivera","Geraldo Rivera","Geraldo Rivera",1,0,1,1.44337567297406,1.50504203102489,0.959026819995965
+22,3,"percentage",11,1,"Mischa Barton","Mischa Barton","Mischa Barton",1,0,0.00843881856000001,3.11705931290303,0.0087217621868777,357.388707249183
+22,3,"rank",11,1,"Mischa Barton","Mischa Barton","Mischa Barton",1,0,1,2.10194714923611,1.91168654714769,1.09952499920675
+22,4,"percentage",10,1,"Marla Maples","Marla Maples","Doug Flutie",1,1,0.00940438871,4.00913377118271,0.0131719480981529,304.369083548462
+22,4,"rank",10,1,"Marla Maples","Marla Maples","Doug Flutie",1,1,1,1.93218356615859,2.06827894099848,0.934198732993828
+22,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+22,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+22,6,"percentage",9,1,"Doug Flutie","Doug Flutie","Doug Flutie",1,0,0.01321585898,4.37584165228775,0.0107406305849826,407.410125286869
+22,6,"rank",9,1,"Doug Flutie","Doug Flutie","Doug Flutie",1,0,1,1.85592145427667,1.61589328580544,1.14854209159709
+22,7,"percentage",8,2,"Kim Fields | Von Miller","Kim Fields","Jodie Sweetin",0,1,0.0023364486,9.87572454753169,0.00450291641322585,2193.18407033383
+22,7,"rank",8,2,"Kim Fields | Von Miller","Kim Fields | Von Miller","Jodie Sweetin",1,1,1,1.38873014965883,0.925820099772551,1.5
+22,8,"percentage",6,1,"Jodie Sweetin","Jodie Sweetin","Wanya Morris",1,1,0.0118343195,9.33697715019901,0.0114839657736621,813.044668908094
+22,8,"rank",6,1,"Jodie Sweetin","Jodie Sweetin","Wanya Morris",1,1,1,1.87082869338697,1.63299316185545,1.14564392373896
+22,9,"percentage",5,2,"Antonio Brown | Wanya Morris","Antonio Brown","Antonio Brown",0,0,0.0034843205,16.8345128134877,0.00722524086689331,2329.95869945664
+22,9,"rank",5,2,"Antonio Brown | Wanya Morris","Antonio Brown","Antonio Brown",0,0,1,1.58113883008419,1.58113883008419,1
+23,1,"percentage",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+23,1,"rank",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+23,2,"percentage",13,1,"Jake T. Austin","Jake T. Austin","Rick Perry",1,1,0.00568181818000001,2.40689392089864,0.00871481285235243,276.184235011879
+23,2,"rank",13,1,"Jake T. Austin","Jake T. Austin","Rick Perry",1,1,1,2.87116522401441,2.56954550505806,1.11738251701035
+23,3,"percentage",12,1,"Rick Perry","Rick Perry","Rick Perry | Vanilla Ice",1,1,0,2.74074313929296,0.00931969597156873,294.080745515095
+23,3,"rank",12,1,"Rick Perry","Rick Perry","Rick Perry | Vanilla Ice",1,1,0,2.60971378902095,2.34035739306473,1.11509199268215
+23,4,"percentage",11,2,"Babyface | Vanilla Ice","Babyface","Babyface",0,0,0.01149425287,4.31601762301453,0.0123667465074143,349.001867259666
+23,4,"rank",11,2,"Babyface | Vanilla Ice","Babyface","Babyface",0,0,1,2.53341307689485,2.06705763652765,1.22561317697488
+23,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+23,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+23,6,"percentage",9,1,"Amber Rose","Amber Rose","Amber Rose",1,0,0.00655737704999999,4.65355005745684,0.0140491367494234,331.233878668584
+23,6,"rank",9,1,"Amber Rose","Amber Rose","Amber Rose",1,0,1,2.12132034355964,2.02758751009941,1.04622874869437
+23,7,"percentage",8,1,"Maureen McCormick","Maureen McCormick","Marilu Henner",1,1,0.0036297641,5.23777140380513,0.00661072046470552,792.314760814569
+23,7,"rank",8,1,"Maureen McCormick","Maureen McCormick","Marilu Henner",1,1,1,1.24642345475822,1.03509833901353,1.20415945787923
+23,8,"percentage",7,1,"Ryan Lochte","Ryan Lochte","Marilu Henner",1,1,0.00497512930000001,9.17709653708848,0.0225648357865818,406.699017173688
+23,8,"rank",7,1,"Ryan Lochte","Ryan Lochte","Marilu Henner",1,1,1,1.71824938596845,1.71824938596845,1
+23,9,"percentage",6,1,"Marilu Henner","Marilu Henner","James Hinchcliffe | Marilu Henner",1,1,0,8.66927748987412,0.00808303018607561,1072.52815965087
+23,9,"rank",6,1,"Marilu Henner","Marilu Henner","James Hinchcliffe | Marilu Henner",1,1,0,1.47196014438797,1.37840487520902,1.06787212586198
+23,10,"percentage",5,1,"Terra Jole","Terra Jole","Calvin Johnson Jr.",1,1,0.00682593849999999,11.6509608736705,0.00571098993135104,2040.09480207826
+23,10,"rank",5,1,"Terra Jole","Terra Jole","Calvin Johnson Jr.",1,1,1,1.58113883008419,1.30384048104053,1.21267812518166
+24,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+24,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+24,2,"percentage",12,1,"Chris Kattan","Chris Kattan","Chris Kattan | Mr. T",1,1,0,2.7583256556936,0.0101810623161908,270.927096802763
+24,2,"rank",12,1,"Chris Kattan","Chris Kattan","Chris Kattan | Mr. T",1,1,0,2.23437334445796,2.12488858887978,1.05152493930794
+24,3,"percentage",11,1,"Charo","Charo","Bonner Bolton | Charo | Mr. T",1,1,0,3.30175237013115,0.0127990242233697,257.969069556293
+24,3,"rank",11,1,"Charo","Charo","Bonner Bolton | Charo | Mr. T",1,1,0,2.46797672009059,2.25227158058864,1.09577226004227
+24,4,"percentage",10,1,"Mr. T","Mr. T","Mr. T",1,0,0.00613496933,3.69304898273187,0.0100392128474798,367.862405034969
+24,4,"rank",10,1,"Mr. T","Mr. T","Mr. T",1,0,1,2.44948974278318,2.29975844142138,1.06510740374509
+24,5,"percentage",9,1,"Erika Jayne","Erika Jayne","David Ross",1,1,0.00438596493,4.51584823609187,0.0102859994693696,439.02862814056
+24,5,"rank",9,1,"Erika Jayne","Erika Jayne","David Ross",1,1,1,2.73861278752583,2.34520787991171,1.16774841624228
+24,6,"percentage",8,1,"Heather Morris","Heather Morris","Nick Viall",1,1,0.00185873609999999,5.3190650447326,0.00898312790784966,592.117255737245
+24,6,"rank",8,1,"Heather Morris","Bonner Bolton | David Ross | Heather Morris | Nancy Kerrigan | Nick Viall | Normani | Rashad Jennings | Simone Biles","Nick Viall",1,1,1,2.44948974278318,2.44948974278318,1
+24,7,"percentage",7,2,"Nancy Kerrigan | Nick Viall","Nick Viall","Bonner Bolton",0,1,0.00395256909999998,12.8111342960591,0.0160438236760053,798.508794086229
+24,7,"rank",7,2,"Nancy Kerrigan | Nick Viall","Nancy Kerrigan | Nick Viall","Bonner Bolton",1,1,1,1.71824938596845,1.79947082168487,0.954863710632231
+24,8,"percentage",5,1,"Bonner Bolton","Bonner Bolton","Bonner Bolton",1,0,0.0200573066,14.6460130153913,0.0239216406677856,612.249519955151
+24,8,"rank",5,1,"Bonner Bolton","Bonner Bolton","Bonner Bolton",1,0,1,1.58113883008419,1.58113883008419,1
+24,9,"percentage",4,1,"Simone Biles","Simone Biles","David Ross",1,1,0.0198019802,20.4696061900474,0.0138391040851701,1479.11353683527
+24,9,"rank",4,1,"Simone Biles","David Ross | Normani | Rashad Jennings | Simone Biles","David Ross",1,1,1,1.29099444873581,1.29099444873581,1
+25,1,"percentage",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+25,1,"rank",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+25,2,"percentage",13,2,"Barbara Corcoran | Debbie Gibson","Barbara Corcoran","Barbara Corcoran",0,0,0.00731261426,2.87814122197788,0.0080888147787038,355.817422047472
+25,2,"rank",13,2,"Barbara Corcoran | Debbie Gibson","Barbara Corcoran","Barbara Corcoran",0,0,1,2.69377249529545,2.33150111213729,1.15538117536048
+25,3,"percentage",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+25,3,"rank",11,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+25,4,"percentage",11,1,"Derek Fisher","Derek Fisher","Nick Lachey",1,1,0.0036900369,3.10745129434436,0.00724464809457354,428.930605569639
+25,4,"rank",11,1,"Derek Fisher","Derek Fisher","Nick Lachey",1,1,1,1.53741222957161,1.34839972492648,1.14017542509914
+25,5,"percentage",10,1,"Sasha Pieterse","Sasha Pieterse","Nick Lachey",1,1,0.00766283525,3.74620951292848,0.00963372779504007,388.863957196011
+25,5,"rank",10,1,"Sasha Pieterse","Sasha Pieterse","Nick Lachey",1,1,1,2.21359436211787,1.88856206322871,1.17210570159049
+25,6,"percentage",9,1,"Nick Lachey","Nick Lachey","Nick Lachey",1,0,0.01307189543,4.638069102294,0.0153281560769799,302.584934482728
+25,6,"rank",9,1,"Nick Lachey","Nick Lachey","Nick Lachey",1,0,1,2,1.90029237516523,1.05246962316843
+25,7,"percentage",8,2,"Nikki Bella | Vanessa Lachey","Nikki Bella","Nikki Bella",0,0,0.0023255814,7.3553735380834,0.0097682328169898,752.989171725132
+25,7,"rank",8,2,"Nikki Bella | Vanessa Lachey","Nikki Bella","Nikki Bella",0,0,1,2,1.66904592079256,1.19828937903056
+25,8,"percentage",6,1,"Terrell Owens","Terrell Owens","Drew Scott",1,1,0.00319488820000002,9.99669011446124,0.0150420094625412,664.584751083677
+25,8,"rank",6,1,"Terrell Owens","Terrell Owens","Drew Scott",1,1,1,1.87082869338697,1.87082869338697,1
+25,9,"percentage",5,1,"Victoria Arlen","Victoria Arlen","Drew Scott",1,1,0.0111111111,14.8373577984971,0.0159302319600746,931.396217938539
+25,9,"rank",5,1,"Victoria Arlen","Victoria Arlen","Drew Scott",1,1,1,1.58113883008419,1.58113883008419,1
+26,1,"percentage",10,2,"Jamie Anderson | Johnny Damon","Johnny Damon","Kareem Abdul-Jabbar",0,1,0.00476190476,9.88101082945407,0.0118782774184784,831.855536063055
+26,1,"rank",10,2,"Jamie Anderson | Johnny Damon","Jamie Anderson | Johnny Damon","Kareem Abdul-Jabbar",1,1,1,1.82574185835055,2.06559111797729,0.883883476483185
+26,2,"percentage",8,2,"Arike Ogunbowale | Kareem Abdul-Jabbar","Kareem Abdul-Jabbar","Kareem Abdul-Jabbar",0,0,0.00747663550000001,7.71914467036989,0.0101121075909494,763.356659424663
+26,2,"rank",8,2,"Arike Ogunbowale | Kareem Abdul-Jabbar","Kareem Abdul-Jabbar","Kareem Abdul-Jabbar",0,0,1,1.40788595317336,1.45773797371133,0.965801796044974
+26,3,"percentage",6,3,"Chris Mazdzer | Jennie Finch Daigle | Mirai Nagasu","Jennie Finch Daigle","Jennie Finch Daigle",0,0,0.018957346,40.7774048854555,0.0195216179102118,2088.83326540905
+26,3,"rank",6,3,"Chris Mazdzer | Jennie Finch Daigle | Mirai Nagasu","Jennie Finch Daigle","Jennie Finch Daigle",0,0,1,1.87082869338697,1.4142135623731,1.3228756555323
+27,1,"percentage",13,1,"Nikki Glaser","Nikki Glaser","Joe Amabile",1,1,0.0137254902,2.45286700807372,0.0100349844973078,244.431569249737
+27,1,"rank",13,1,"Nikki Glaser","Nikki Glaser","Joe Amabile",1,1,1,1.84668795692624,1.89466186686268,0.974679434480896
+27,2,"percentage",12,1,"Danelle Umstead","Danelle Umstead","Joe Amabile",1,1,0.00369685767,2.80462036617302,0.0111034019064686,252.591087830398
+27,2,"rank",12,1,"Danelle Umstead","Danelle Umstead","Joe Amabile",1,1,1,2.70100991213556,3.2508740083525,0.830856534333793
+27,3,"percentage",11,1,"Nancy McKeon","Nancy McKeon","Joe Amabile",1,1,0.0110701107,3.36037573053199,0.012597326308747,266.753090947458
+27,3,"rank",11,1,"Nancy McKeon","Nancy McKeon","Joe Amabile",1,1,1,2.13626692237566,2.30019761996857,0.928731907132764
+27,4,"percentage",10,1,"Tinashe","Tinashe","Joe Amabile",1,1,0.02155172414,4.33016624602565,0.0168538831022583,256.923951575613
+27,4,"rank",10,1,"Tinashe","Tinashe","Joe Amabile",1,1,1,2.58198889747161,2.29975844142138,1.12272178284768
+27,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+27,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+27,6,"percentage",9,1,"Mary Lou Retton","Mary Lou Retton","John Schneider",1,1,0.01310043669,5.20848692391342,0.0172075551916912,302.686050742896
+27,6,"rank",9,1,"Mary Lou Retton","Mary Lou Retton","John Schneider",1,1,1,2.12132034355964,2.26077666104176,0.938314863256836
+27,7,"percentage",8,2,"DeMarcus Ware | John Schneider","DeMarcus Ware","Joe Amabile",0,1,0.0137931035,9.76254477006023,0.00850774395719515,1147.48925439909
+27,7,"rank",8,2,"DeMarcus Ware | John Schneider","DeMarcus Ware | John Schneider","Joe Amabile",1,1,1,2.44948974278318,2.12132034355964,1.15470053837925
+27,8,"percentage",6,2,"Joe Amabile | Juan Pablo Di Pace","Joe Amabile","Bobby Bones",0,1,0.0031055901,24.0935294086954,0.0202856293219426,1187.71417077181
+27,8,"rank",6,2,"Joe Amabile | Juan Pablo Di Pace","Joe Amabile","Bobby Bones",0,1,1,1.4142135623731,1.47196014438797,0.960768922830523
+27,9,"percentage",4,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+27,9,"rank",4,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,1,"percentage",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,1,"rank",12,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,2,"percentage",12,2,"Mary Wilson | Ray Lewis","Mary Wilson","Lamar Odom",0,1,0.01369863013,12.1389888884513,0.0148441735550796,817.761180399116
+28,2,"rank",12,2,"Mary Wilson | Ray Lewis","Mary Wilson | Ray Lewis","Lamar Odom",1,1,1,2.20879783565357,2.19330938551907,1.00706168050743
+28,3,"percentage",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,3,"rank",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,4,"percentage",10,1,"Lamar Odom","Lamar Odom","Lamar Odom",1,0,0.00354609928999999,4.03166742143029,0.0162760420553712,247.705640456969
+28,4,"rank",10,1,"Lamar Odom","Lamar Odom","Lamar Odom",1,0,1,1.59513148186739,1.82878222991269,0.872236975937555
+28,5,"percentage",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,5,"rank",9,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+28,6,"percentage",9,1,"Sailor Brinkley-Cook","Sailor Brinkley-Cook","Sean Spicer",1,1,0.01315789474,4.44243412868365,0.00849338451856376,523.046392044767
+28,6,"rank",9,1,"Sailor Brinkley-Cook","Sailor Brinkley-Cook","Sean Spicer",1,1,1,1.58113883008419,1.42400062421959,1.11034981529641
+28,7,"percentage",8,1,"Karamo Brown","Karamo Brown","Sean Spicer",1,1,0.0148514852,5.66592338844426,0.0102484984053743,552.854004980191
+28,7,"rank",8,1,"Karamo Brown","Karamo Brown","Sean Spicer",1,1,1,1.7268882005338,1.95940953204931,0.881330917446172
+28,8,"percentage",7,1,"Kate Flannery","Kate Flannery","Sean Spicer",1,1,0.0207254746,10.2286088955628,0.0227538983890238,449.532151400351
+28,8,"rank",7,1,"Kate Flannery","Kate Flannery","Sean Spicer",1,1,1,2.16024689946929,2.16024689946929,1
+28,9,"percentage",6,1,"Sean Spicer","Sean Spicer","Sean Spicer",1,0,0.0479616307,8.7085153427076,0.02444396871353,356.264379355359
+28,9,"rank",6,1,"Sean Spicer","Sean Spicer","Sean Spicer",1,0,1,1.87082869338697,1.87082869338697,1
+28,10,"percentage",5,1,"James Van Der Beek","James Van Der Beek","James Van Der Beek",1,0,0.0109090909,12.0648202776831,0.011208025428974,1076.44476309754
+28,10,"rank",5,1,"James Van Der Beek","James Van Der Beek","James Van Der Beek",1,0,1,1.30384048104053,1.14017542509914,1.14354374979373
+29,1,"percentage",15,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+29,1,"rank",15,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+29,2,"percentage",15,1,"Charles Oakley","Charles Oakley","Charles Oakley | Skai Jackson",1,1,0,1.89201476574296,0.00785626761403129,240.828706288444
+29,2,"rank",15,1,"Charles Oakley","Charles Oakley","Charles Oakley | Skai Jackson",1,1,0,2.0071301473924,1.86955558762988,1.07358677146205
+29,3,"percentage",14,1,"Carole Baskin","Carole Baskin","Carole Baskin",1,0,0.01067615659,2.15250483046876,0.0122058019767043,176.350954617893
+29,3,"rank",14,1,"Carole Baskin","Carole Baskin","Anne Heche",1,1,1,2.47626091756667,2.22498302253061,1.1129347471381
+29,4,"percentage",13,1,"Anne Heche","Anne Heche","Anne Heche | Jeannie Mai | Jesse Metcalfe | Nelly",1,1,0,2.3663927343011,0.00689534248015179,343.187121033183
+29,4,"rank",13,1,"Anne Heche","Anne Heche","Anne Heche | Jeannie Mai | Jesse Metcalfe | Nelly",1,1,0,1.5191090506255,1.26592420885458,1.2
+29,5,"percentage",12,1,"Jesse Metcalfe","Jesse Metcalfe","Chrishell Stause | Jesse Metcalfe",1,1,0,2.76774624719821,0.010553662690714,262.254567756226
+29,5,"rank",12,1,"Jesse Metcalfe","Jesse Metcalfe","Chrishell Stause | Jesse Metcalfe",1,1,0,1.66969421987344,1.46680440124618,1.13832097753108
+29,6,"percentage",11,1,"Veron Davis","Veron Davis","Skai Jackson",1,1,0.01119402986,3.28574446900699,0.0111032045936603,295.927580302635
+29,6,"rank",11,1,"Veron Davis","Veron Davis","Skai Jackson",1,1,1,1.9679246105294,2.18257562609784,0.90165242706746
+29,7,"percentage",10,2,"Jeannie Mai | Monica Aldama","Monica Aldama","Monica Aldama",0,0,0.00769230769,4.21460625370436,0.00810840425177425,519.782453222179
+29,7,"rank",10,2,"Jeannie Mai | Monica Aldama","Monica Aldama","Monica Aldama",0,0,1,1.52388392675499,1.52388392675499,1
+29,8,"percentage",8,1,"Chrishell Stause","Chrishell Stause","Nelly",1,1,0.013512637,5.47299407099073,0.00892819270607947,613.001337579106
+29,8,"rank",8,1,"Chrishell Stause","Chrishell Stause","Nelly",1,1,1,2.12132034355964,1.83225076262581,1.15776747748194
+29,9,"percentage",7,1,"AJ McLean","AJ McLean","Nelly",1,1,0.00518033230000001,7.34256672330295,0.0129904671909284,565.227302096607
+29,9,"rank",7,1,"AJ McLean","AJ McLean","Nelly",1,1,1,1.3451854182691,1.51185789203691,0.889756521002609
+29,10,"percentage",6,2,"Johnny Weir | Skai Jackson","Johnny Weir","Nelly",0,1,0.00287356320000001,17.596122758346,0.00480839097412783,3659.46173117458
+29,10,"rank",6,2,"Johnny Weir | Skai Jackson","Johnny Weir | Skai Jackson","Nelly",1,1,1,1.16904519445001,1.211060141639,0.965307299163423
+30,1,"percentage",15,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+30,1,"rank",15,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+30,2,"percentage",15,1,"Martin Kove","Martin Kove","Martin Kove",1,0,0.01818181818,1.89564312592836,0.0107841000503009,175.781299977412
+30,2,"rank",15,1,"Martin Kove","Martin Kove","Martin Kove",1,0,1,2.49189161271589,2.92444540936926,0.852090315904833
+30,3,"percentage",14,1,"Christine Chiu","Christine Chiu","Cody Rigsby",1,1,0.0033557047,2.10578896297483,0.00663724789991765,317.268391165705
+30,3,"rank",14,1,"Christine Chiu","Christine Chiu","Cody Rigsby",1,1,1,2.20887321481358,1.97789987413112,1.1167770642505
+30,4,"percentage",13,2,"Brian Austin Green | Matt James","Brian Austin Green","Brian Austin Green",0,0,0.00599520384,10.7274349716599,0.00730736659733484,1468.03021701038
+30,4,"rank",13,2,"Brian Austin Green | Matt James","Brian Austin Green","Brian Austin Green",0,0,1,2.69615110281875,2.85773803324704,0.943456353049726
+30,5,"percentage",11,1,"Melanie C","Melanie C","Iman Shumpert",1,1,0.01041666666,3.18520284481984,0.00875911422041502,363.644401096635
+30,5,"rank",11,1,"Melanie C","Melanie C","Iman Shumpert",1,1,1,1.77866139656663,1.43969693780576,1.23544153624268
+30,6,"percentage",10,1,"Kenya Moore","Kenya Moore","Kenya Moore",1,0,0.0054945055,3.60406160086232,0.00723385262537787,498.2215960854
+30,6,"rank",10,1,"Kenya Moore","Kenya Moore","Kenya Moore",1,0,1,1.33749350984926,1.31656117720877,1.01589924798244
+30,7,"percentage",9,1,"Mike ""The Miz"" Mizanin","Mike ""The Miz"" Mizanin","Mike ""The Miz"" Mizanin",1,0,0.00611620798,4.3892549733983,0.00967057388050644,453.877404550519
+30,7,"rank",9,1,"Mike ""The Miz"" Mizanin","Mike ""The Miz"" Mizanin","Mike ""The Miz"" Mizanin",1,0,1,1.83333333333333,1.64147630029935,1.11688078164698
+30,8,"percentage",8,2,"Jimmie Allen | Olivia Jade","Jimmie Allen","Jimmie Allen",0,0,0.0097402597,7.05495324166274,0.0125145988670876,563.737864600415
+30,8,"rank",8,2,"Jimmie Allen | Olivia Jade","Jimmie Allen","Jimmie Allen",0,0,1,1.59798980865694,1.95940953204931,0.815546613670713
+30,9,"percentage",6,2,"Melora Hardin | Suni Lee","Melora Hardin","Cody Rigsby",0,1,0.00221238940000001,21.6687180532667,0.00799731074651915,2709.50057338938
+30,9,"rank",6,2,"Melora Hardin | Suni Lee","Melora Hardin | Suni Lee","Cody Rigsby",1,1,1,1.87082869338697,1.4142135623731,1.3228756555323
+31,1,"percentage",16,1,"Jason Lewis","Jason Lewis","Vinny Guadagnino",1,1,0.00261780105,1.76112955094419,0.0117412584252551,149.994956857099
+31,1,"rank",16,1,"Jason Lewis","Jason Lewis","Vinny Guadagnino",1,1,1,2.79284800875379,3.15964132985586,0.883912987959678
+31,2,"percentage",15,1,"Teresa Giudice","Teresa Giudice","Cheryl Ladd",1,1,0.00485436893,1.8990192973406,0.0080430874006261,236.105764210988
+31,2,"rank",15,1,"Teresa Giudice","Teresa Giudice","Cheryl Ladd",1,1,1,2.40436111700227,2.89498745782298,0.830525572919177
+31,3,"percentage",14,1,"Cheryl Ladd","Cheryl Ladd","Vinny Guadagnino",1,1,0.00248138958,2.12640893112878,0.00849482991106723,250.318011471713
+31,3,"rank",14,1,"Cheryl Ladd","Cheryl Ladd","Vinny Guadagnino",1,1,1,2.55596694676732,3.42341645433041,0.746612917494795
+31,4,"percentage",13,1,"Sam Champion","Sam Champion","Sam Champion",1,0,0.00731707317,2.38279435267722,0.00871562450144508,273.393415730811
+31,4,"rank",13,1,"Sam Champion","Sam Champion","Sam Champion",1,0,1,2.04124145231932,2.10615703020868,0.969178187116024
+31,5,"percentage",12,2,"Joseph Baena | Selma Blair","Joseph Baena","Vinny Guadagnino",0,1,0.00484712900000001,3.40490313152684,0.00748334484895599,454.997491128831
+31,5,"rank",12,2,"Joseph Baena | Selma Blair","Joseph Baena","Vinny Guadagnino",0,1,1,3.60555127546399,3.60555127546399,1
+31,6,"percentage",10,1,"Jessie James Decker","Jessie James Decker","Vinny Guadagnino",1,1,0.0115942029,3.74597271078443,0.00919144811413718,407.549785873548
+31,6,"rank",10,1,"Jessie James Decker","Jessie James Decker","Vinny Guadagnino",1,1,1,1.56347191994114,1.42984070596848,1.09345881217037
+31,7,"percentage",9,1,"Jordin Sparks","Jordin Sparks","Vinny Guadagnino",1,1,0.00921658985,4.36597991194949,0.00736686870478211,592.650702341874
+31,7,"rank",9,1,"Jordin Sparks","Jordin Sparks","Vinny Guadagnino",1,1,1,1.98606254796883,2.12785755580062,0.933362547015777
+31,8,"percentage",8,2,"Heidi D'Amelio | Vinny Guadagnino","Vinny Guadagnino","Vinny Guadagnino",0,0,0.0191082803,6.50903364841401,0.0169162806482152,384.779242185296
+31,8,"rank",8,2,"Heidi D'Amelio | Vinny Guadagnino","Vinny Guadagnino","Vinny Guadagnino",0,0,1,1.83225076262581,1.83225076262581,1
+31,9,"percentage",6,2,"Daniel Durant | Trevor Donovan","Trevor Donovan","Trevor Donovan",0,0,0.00909090910000002,20.4092922526084,0.0135349766290845,1507.89268514525
+31,9,"rank",6,2,"Daniel Durant | Trevor Donovan","Trevor Donovan","Trevor Donovan",0,0,1,1.16904519445001,1.16904519445001,1
+32,1,"percentage",14,1,"Matt Walsh","Matt Walsh","Harry Jowsey | Matt Walsh | Tyson Beckford",1,1,0,2.27089093729058,0.0151634033557754,149.761295931342
+32,1,"rank",14,1,"Matt Walsh","Matt Walsh","Harry Jowsey | Matt Walsh | Tyson Beckford",1,1,0,2.9659236835602,2.82064601750095,1.05150510385134
+32,2,"percentage",13,1,"Jamie Lynn Spears","Jamie Lynn Spears","Mauricio Umansky",1,1,0.01260504201,2.6153735447159,0.0153792050215147,170.059085697676
+32,2,"rank",13,1,"Jamie Lynn Spears","Jamie Lynn Spears","Mauricio Umansky",1,1,1,2.32323823518723,2.47033683989939,0.940454029452054
+32,3,"percentage",12,1,"Tyson Beckford","Tyson Beckford","Tyson Beckford",1,0,0.00619195047,2.89158099798088,0.015078288406949,191.771169242808
+32,3,"rank",12,1,"Tyson Beckford","Tyson Beckford","Tyson Beckford",1,0,1,2.63283462864992,2.74689907813421,0.958475194668689
+32,4,"percentage",11,1,"Adrian Peterson","Adrian Peterson","Alyson Hannigan | Barry Williams",1,1,0,3.30830172258187,0.0121932047676279,271.323395746227
+32,4,"rank",11,1,"Adrian Peterson","Adrian Peterson","Alyson Hannigan | Barry Williams",1,1,0,2.34326889001435,1.96329963442809,1.19353604968044
+32,5,"percentage",10,1,"Mira Sorvino","Mira Sorvino","Harry Jowsey",1,1,0.0125,4.00001752271787,0.0131761569265037,303.579985046465
+32,5,"rank",10,1,"Mira Sorvino","Mira Sorvino","Harry Jowsey",1,1,1,1.50923085635624,1.59513148186739,0.946148247660068
+32,6,"percentage",9,1,"Mauricio Umansky","Mauricio Umansky","Harry Jowsey",1,1,0.00621118013000001,4.87071741830625,0.0144649985592668,336.72436249127
+32,6,"rank",9,1,"Mauricio Umansky","Mauricio Umansky","Harry Jowsey",1,1,1,2.73861278752583,2.73861278752583,1
+32,7,"percentage",8,1,"Lele Pons","Lele Pons","Harry Jowsey",1,1,0.0017730497,5.28980660909785,0.00696440075577211,759.549427811667
+32,7,"rank",8,1,"Lele Pons","Lele Pons","Harry Jowsey",1,1,1,1.66904592079256,1.80772153354911,0.923287071496965
+32,8,"percentage",7,1,"Barry Williams","Barry Williams","Harry Jowsey",1,1,0.0197628458,8.89583810141934,0.0187387591971948,474.729303461621
+32,8,"rank",7,1,"Barry Williams","Barry Williams","Harry Jowsey",1,1,1,2.16024689946929,2.16024689946929,1
+32,9,"percentage",6,1,"Harry Jowsey","Harry Jowsey","Harry Jowsey",1,0,0.00904977380000002,11.1207857412995,0.022789742982636,487.973284726055
+32,9,"rank",6,1,"Harry Jowsey","Harry Jowsey","Harry Jowsey",1,0,1,1.87082869338697,1.87082869338697,1
+32,10,"percentage",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+32,10,"rank",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+33,1,"percentage",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+33,1,"rank",13,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+33,2,"percentage",13,2,"Anna Delvey | Tori Spelling","Anna Delvey","Eric Roberts | Reginald VelJohnson",0,1,0,3.77886226245207,0.0107141105356058,352.699577803862
+33,2,"rank",13,2,"Anna Delvey | Tori Spelling","Anna Delvey | Tori Spelling","Eric Roberts | Reginald VelJohnson",1,1,0,2.12735540651792,1.99357943768463,1.06710340521402
+33,3,"percentage",11,2,"Eric Roberts | Reginald VelJohnson","Reginald VelJohnson","Reginald VelJohnson",0,0,0.00628930817999999,4.41919925167131,0.0136497220198279,323.757454199572
+33,3,"rank",11,2,"Eric Roberts | Reginald VelJohnson","Reginald VelJohnson","Reginald VelJohnson",0,0,1,2.61116483933547,2.54772625902178,1.02490007711348
+33,4,"percentage",9,1,"Brooks Nader","Brooks Nader","Dwight Howard ",1,1,0.01020408162,4.35526461888503,0.00741309344864493,587.509741925774
+33,4,"rank",9,1,"Brooks Nader","Brooks Nader","Dwight Howard ",1,1,1,1.30170827931778,1.0137937550497,1.28399713732105
+33,5,"percentage",8,1,"Phaedra Parks","Phaedra Parks","Dwight Howard  | Phaedra Parks | Stephen Nedoroscik",1,1,0,5.17568150781409,0.00561333374867501,922.033454546647
+33,5,"rank",8,1,"Phaedra Parks","Phaedra Parks","Dwight Howard  | Phaedra Parks | Stephen Nedoroscik",1,1,0,1.40788595317336,1.1259916264596,1.25035206309669
+33,6,"percentage",7,1,"Jenn Tran","Jenn Tran","Ilona Maher",1,1,0.0194174757,7.80744849293123,0.0142515604477794,547.831132004056
+33,6,"rank",7,1,"Jenn Tran","Jenn Tran","Ilona Maher",1,1,1,1.4142135623731,1.11269728052837,1.27097781860449
+33,7,"percentage",6,1,"Dwight Howard ","Dwight Howard ","Dwight Howard ",1,0,0.00937499999999999,8.94462113898012,0.0127577590769957,701.112247456429
+33,7,"rank",6,1,"Dwight Howard ","Dwight Howard ","Dwight Howard ",1,0,1,1.87082869338697,1.87082869338697,1
+33,8,"percentage",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+33,8,"rank",5,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+34,1,"percentage",14,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+34,1,"rank",14,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+34,2,"percentage",14,2,"Baron Davis | Corey Feldman","Corey Feldman","Corey Feldman",0,0,0.00359712230000001,2.45327546657355,0.00832998882991478,294.511255256827
+34,2,"rank",14,2,"Baron Davis | Corey Feldman","Corey Feldman","Corey Feldman",0,0,1,1.89997108132995,2.03809866146027,0.932227235735804
+34,3,"percentage",12,1,"Lauren Jauregui","Lauren Jauregui","Andy Richter | Lauren Jauregui",1,1,0,2.71378965441291,0.00820538497108274,330.732764395187
+34,3,"rank",12,1,"Lauren Jauregui","Lauren Jauregui","Andy Richter | Lauren Jauregui",1,1,0,1.74945879077104,1.72328087371066,1.01519074311085
+34,4,"percentage",11,1,"Hilaria Baldwin","Hilaria Baldwin","Andy Richter",1,1,0.01209677419,3.16492121522816,0.00793517988068708,398.846814163729
+34,4,"rank",11,1,"Hilaria Baldwin","Hilaria Baldwin","Andy Richter",1,1,1,1.84390889145858,1.55505042303516,1.18575504957558
+34,5,"percentage",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+34,5,"rank",10,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+34,6,"percentage",10,1,"Scott Hoying","Scott Hoying","Andy Richter",1,1,0.00294117647,3.8489028691234,0.0122450941197972,314.322032274192
+34,6,"rank",10,1,"Scott Hoying","Scott Hoying","Andy Richter",1,1,1,1.57762127549323,1.69967317119759,0.928190961784514
+34,7,"percentage",9,1,"Jen Affleck","Jen Affleck","Andy Richter",1,1,0.00903614458,4.89428573997964,0.0143226331494081,341.716895833633
+34,7,"rank",9,1,"Jen Affleck","Jen Affleck","Andy Richter",1,1,1,2.2973414586817,2.2973414586817,1
+34,8,"percentage",8,1,"Danielle Fishel","Danielle Fishel","Andy Richter",1,1,0.00995024880000001,5.22584391486758,0.00560194837640453,932.861848009684
+34,8,"rank",8,1,"Danielle Fishel","Danielle Fishel","Andy Richter",1,1,1,2.03100960115899,2,1.0155048005795
+34,9,"percentage",7,1,"Andy Richter","Andy Richter","Andy Richter",1,0,0.0259259259,6.790900876537,0.0176146246704923,385.526288727172
+34,9,"rank",7,1,"Andy Richter","Andy Richter","Andy Richter",1,0,1,1.38013111868471,1.61834718742537,0.852802865422442
+34,10,"percentage",6,1,"Whitney Leavitt","Whitney Leavitt","Dylan Efron",1,1,0.0058139535,8.3284261446338,0.00397168636109757,2096.949604634
+34,10,"rank",6,1,"Whitney Leavitt","Whitney Leavitt","Dylan Efron",1,1,1,1.47196014438797,1.04880884817015,1.40345893053447

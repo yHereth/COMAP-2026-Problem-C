@@ -1,0 +1,1346 @@
+---
+title: "mcm"
+author: "Yash R"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r}
+library(dplyr)
+library(readr)
+library(stringr)
+
+# Your uploaded file path (given by the system)
+df <- read_csv("problem_c_team_week.csv", show_col_types = FALSE)
+
+# ---- expected columns (rename here if yours differ) ----
+# season, celebrity_name, week_number, week_eliminated,
+# JS_weekly_percentage_points, JS_weekly_rank
+# optional: covariates like celebrity_industry, age, etc.
+
+# Keep only rows that are "in competition" that week
+# (teams often have 0s after elimination in your example)
+dat <- df %>%
+  mutate(
+    in_comp = week_number <= week_eliminated,
+    elim_this_week = (week_number == week_eliminated) # eliminated at end of this week
+  ) %>%
+  filter(in_comp) %>%
+  # for safety, drop weeks with missing judge % or rank
+  filter(!is.na(JS_weekly_percentage_points), !is.na(JS_weekly_rank)) %>%
+  arrange(season, week_number, celebrity_name)
+
+# Check: for each season-week there should be 0 or 1 elimination (final week may be 0)
+chk <- dat %>%
+  group_by(season, week_number) %>%
+  summarise(n = n(), n_elim = sum(elim_this_week), .groups="drop")
+
+print(head(chk, 20))
+
+
+```
+
+
+# Given by DeepSeek.
+```{r}
+library(data.table)
+library(Rcpp)
+library(RcppArmadillo)
+
+# Read data - faster with data.table
+df <- fread("problem_c_team_week.csv")
+
+# Preprocessing - much faster with data.table
+dat <- df[week_number <= week_eliminated & 
+          !is.na(JS_weekly_percentage_points) & 
+          !is.na(JS_weekly_rank)]
+
+# Generate example data - optimized
+generate_example_data_optimized <- function(n_weeks = 8, n_teams = 10) {
+  judge_scores <- matrix(runif(n_weeks * n_teams, 50, 100), 
+                         nrow = n_weeks, ncol = n_teams)
+  fan_scores <- matrix(runif(n_weeks * n_teams, 0, 100), 
+                       nrow = n_weeks, ncol = n_teams)
+  colnames(judge_scores) <- colnames(fan_scores) <- paste0("Team", 1:n_teams)
+  
+  # Vectorized elimination simulation
+  active_teams <- 1:n_teams
+  eliminations <- character(n_weeks)
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    combined <- 0.5 * judge_scores[week, active_teams] + 
+                0.5 * fan_scores[week, active_teams]
+    
+    min_score <- min(combined)
+    candidates <- which(abs(combined - min_score) < 1e-9)
+    
+    if (length(candidates) > 1) {
+      fan_scores_candidates <- fan_scores[week, active_teams[candidates]]
+      eliminated_idx <- candidates[which.min(fan_scores_candidates)]
+    } else {
+      eliminated_idx <- candidates
+    }
+    
+    eliminations[week] <- colnames(judge_scores)[active_teams[eliminated_idx]]
+    active_teams <- active_teams[-eliminated_idx]
+  }
+  
+  # Fast final rank calculation
+  final_combined <- 0.5 * judge_scores[n_weeks, ] + 0.5 * fan_scores[n_weeks, ]
+  final_ranks <- rank(-final_combined, ties.method = "min", na.last = "keep")
+  
+  return(list(
+    judge_scores = judge_scores,
+    fan_scores = fan_scores,
+    eliminations = eliminations,
+    final_ranks = final_ranks
+  ))
+}
+
+# C++ function for constraint evaluation (dramatically faster)
+Rcpp::cppFunction('
+NumericMatrix fast_constraint_eval(const NumericMatrix& judge_scores,
+                                   const NumericVector& fan_scores_flat,
+                                   const IntegerVector& elim_indices,
+                                   const IntegerVector& n_active_per_week) {
+  int n_weeks = judge_scores.nrow();
+  int n_teams = judge_scores.ncol();
+  
+  // Reshape fan scores
+  NumericMatrix fan_scores(n_weeks, n_teams);
+  for (int i = 0; i < n_weeks * n_teams; i++) {
+    fan_scores[i] = fan_scores_flat[i];
+  }
+  
+  NumericMatrix constraints(n_weeks, 2); // Two constraints per week
+  
+  // Track active teams
+  IntegerVector eliminated(n_teams, 0);
+  
+  for (int w = 0; w < n_weeks; w++) {
+    int n_active = n_active_per_week[w];
+    if (n_active <= 1) continue;
+    
+    // Collect active teams
+    IntegerVector active(n_active);
+    int idx = 0;
+    for (int t = 0; t < n_teams; t++) {
+      if (eliminated[t] == 0) {
+        active[idx++] = t;
+      }
+    }
+    
+    int elim_idx = elim_indices[w] - 1; // Convert to 0-based
+    
+    // Calculate combined scores for active teams
+    NumericVector combined(n_active);
+    NumericVector fan_active(n_active);
+    
+    for (int i = 0; i < n_active; i++) {
+      int t = active[i];
+      combined[i] = 0.5 * judge_scores(w, t) + 0.5 * fan_scores(w, t);
+      fan_active[i] = fan_scores(w, t);
+    }
+    
+    // Find which position eliminated team has in active list
+    int elim_in_active = -1;
+    for (int i = 0; i < n_active; i++) {
+      if (active[i] == elim_idx) {
+        elim_in_active = i;
+        break;
+      }
+    }
+    
+    if (elim_in_active >= 0) {
+      // Constraint 1: eliminated should have minimum combined score
+      double min_combined = 1e9;
+      for (int i = 0; i < n_active; i++) {
+        if (combined[i] < min_combined) {
+          min_combined = combined[i];
+        }
+      }
+      constraints(w, 0) = combined[elim_in_active] - min_combined;
+      
+      // Constraint 2: tie-breaker (if tied, should have minimum fan score)
+      // Find teams with minimum combined score
+      int tie_count = 0;
+      double min_fan_tie = 1e9;
+      
+      for (int i = 0; i < n_active; i++) {
+        if (fabs(combined[i] - min_combined) < 1e-6) {
+          tie_count++;
+          if (fan_active[i] < min_fan_tie) {
+            min_fan_tie = fan_active[i];
+          }
+        }
+      }
+      
+      if (tie_count > 1) {
+        constraints(w, 1) = fan_active[elim_in_active] - min_fan_tie;
+      }
+    }
+    
+    // Mark as eliminated for next week
+    eliminated[elim_idx] = 1;
+  }
+  
+  return constraints;
+}', depends = "Rcpp")
+
+# Optimized NLopt version
+fit_score_elimination_nlopt_fast <- function(judge_scores, eliminations, final_ranks = NULL) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  
+  # Pre-compute active teams per week
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  active_per_week <- integer(n_weeks)
+  eliminated <- logical(n_teams)
+  
+  for (week in 1:n_weeks) {
+    if (week == 1) {
+      active_per_week[week] <- n_teams
+    } else {
+      eliminated[elim_indices[week-1]] <- TRUE
+      active_per_week[week] <- sum(!eliminated)
+    }
+  }
+  
+  # Fast objective function with vectorization
+  objective_fast <- function(fan_scores_flat) {
+    fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+    
+    # Vectorized penalty calculation
+    penalty <- 0
+    if (n_weeks > 1) {
+      for (t in 1:n_teams) {
+        diffs <- diff(fan_scores[, t])
+        penalty <- penalty + sum(diffs * diffs)
+      }
+    }
+    
+    return(penalty)
+  }
+  
+  # Use pre-compiled C++ for constraints
+  constraint_fast <- function(fan_scores_flat) {
+    constraints_mat <- fast_constraint_eval(judge_scores, fan_scores_flat, 
+                                           elim_indices, active_per_week)
+    # Flatten constraints
+    constraints_vec <- as.numeric(constraints_mat)
+    
+    # Add final ranking constraint if provided
+    if (!is.null(final_ranks)) {
+      fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+      final_combined <- 0.5 * judge_scores[n_weeks, ] + 0.5 * fan_scores[n_weeks, ]
+      pred_ranks <- rank(-final_combined, ties.method = "min")
+      rank_penalty <- sum((pred_ranks - final_ranks)^2)
+      constraints_vec <- c(constraints_vec, rank_penalty)
+    }
+    
+    return(constraints_vec)
+  }
+  
+  # Better initialization using heuristic
+  init_fan <- matrix(50, nrow = n_weeks, ncol = n_teams) + 
+              matrix(rnorm(n_weeks * n_teams, 0, 10), nrow = n_weeks, ncol = n_teams)
+  init_fan[init_fan < 0] <- 0
+  init_fan[init_fan > 100] <- 100
+  
+  # Faster optimization algorithm
+  opts <- list(
+    "algorithm" = "NLOPT_LN_COBYLA",  # Better for constrained problems
+    "xtol_rel" = 1.0e-6,
+    "maxeval" = 5000,
+    "print_level" = 0
+  )
+  
+  # Use gradients for faster convergence
+  result <- nloptr::nloptr(
+    x0 = as.numeric(init_fan),
+    eval_f = objective_fast,
+    lb = rep(0, n_weeks * n_teams),
+    ub = rep(100, n_weeks * n_teams),
+    eval_g_ineq = constraint_fast,
+    opts = opts
+  )
+  
+  fan_scores_pred <- matrix(result$solution, nrow = n_weeks, ncol = n_teams)
+  colnames(fan_scores_pred) <- colnames(judge_scores)
+  
+  return(fan_scores_pred)
+}
+
+# Alternative: Bayesian approach using MCMC without rstanarm
+fit_score_elimination_bayesian_mcmc <- function(judge_scores, eliminations, 
+                                               n_iter = 5000, n_burn = 1000) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  
+  # Pre-compute elimination indices
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Simple Metropolis-Hastings sampler
+  mcmc_sampler <- function(n_iter = 5000, n_burn = 1000) {
+    # Initialize parameters
+    fan_scores <- matrix(50, nrow = n_weeks, ncol = n_teams)
+    colnames(fan_scores) <- colnames(judge_scores)
+    
+    # Store samples
+    samples <- array(0, dim = c(n_iter, n_weeks, n_teams))
+    acceptance_rate <- 0
+    
+    # MCMC loop
+    for (iter in 1:(n_iter + n_burn)) {
+      # Propose new fan scores
+      fan_scores_prop <- fan_scores + matrix(rnorm(n_weeks * n_teams, 0, 5), 
+                                             nrow = n_weeks, ncol = n_teams)
+      fan_scores_prop[fan_scores_prop < 0] <- 0
+      fan_scores_prop[fan_scores_prop > 100] <- 100
+      
+      # Calculate log-likelihood ratio
+      ll_current <- calculate_log_likelihood(judge_scores, fan_scores, elim_indices)
+      ll_prop <- calculate_log_likelihood(judge_scores, fan_scores_prop, elim_indices)
+      
+      # Accept/reject
+      log_alpha <- ll_prop - ll_current
+      if (log(runif(1)) < log_alpha) {
+        fan_scores <- fan_scores_prop
+        if (iter > n_burn) acceptance_rate <- acceptance_rate + 1
+      }
+      
+      # Store sample after burn-in
+      if (iter > n_burn) {
+        samples[iter - n_burn, , ] <- fan_scores
+      }
+    }
+    
+    acceptance_rate <- acceptance_rate / n_iter
+    
+    # Calculate posterior mean
+    fan_scores_mean <- apply(samples, c(2, 3), mean)
+    colnames(fan_scores_mean) <- colnames(judge_scores)
+    
+    return(list(
+      fan_scores = fan_scores_mean,
+      samples = samples,
+      acceptance_rate = acceptance_rate
+    ))
+  }
+  
+  # Helper function to calculate log-likelihood
+  calculate_log_likelihood <- function(judge_scores, fan_scores, elim_indices) {
+    n_weeks <- nrow(judge_scores)
+    n_teams <- ncol(judge_scores)
+    ll <- 0
+    
+    # Track active teams
+    active_teams <- 1:n_teams
+    
+    for (week in 1:n_weeks) {
+      if (length(active_teams) <= 1) break
+      
+      # Calculate combined scores
+      combined <- 0.5 * judge_scores[week, active_teams] + 
+                  0.5 * fan_scores[week, active_teams]
+      
+      # Find minimum combined score
+      min_score <- min(combined)
+      min_indices <- which(abs(combined - min_score) < 1e-9)
+      
+      # Find eliminated team index in active list
+      elim_idx_in_active <- which(active_teams == elim_indices[week])
+      
+      # Penalty if eliminated team not among minimum
+      if (!(elim_idx_in_active %in% min_indices)) {
+        ll <- ll - 1000  # Large penalty
+      } else {
+        # If tied, check fan score tie-breaker
+        if (length(min_indices) > 1) {
+          fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+          min_fan <- min(fan_scores_tied)
+          
+          # Penalty if eliminated team doesn't have minimum fan score among ties
+          if (fan_scores[week, elim_indices[week]] > min_fan + 1e-9) {
+            ll <- ll - 100
+          }
+        }
+      }
+      
+      # Update active teams
+      active_teams <- setdiff(active_teams, elim_indices[week])
+    }
+    
+    # Add regularization penalty for smoothness
+    for (t in 1:n_teams) {
+      if (n_weeks > 1) {
+        diffs <- diff(fan_scores[, t])
+        ll <- ll - 0.1 * sum(diffs^2)  # Penalty for large changes
+      }
+    }
+    
+    return(ll)
+  }
+  
+  # Run MCMC
+  result <- mcmc_sampler(n_iter, n_burn)
+  return(result)
+}
+
+# Alternative: Maximum Likelihood Estimation
+fit_score_elimination_mle <- function(judge_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Objective function for optimization
+  objective_mle <- function(fan_scores_flat) {
+    fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+    
+    # Calculate negative log-likelihood
+    nll <- 0
+    active_teams <- 1:n_teams
+    
+    for (week in 1:n_weeks) {
+      if (length(active_teams) <= 1) break
+      
+      combined <- 0.5 * judge_scores[week, active_teams] + 
+                  0.5 * fan_scores[week, active_teams]
+      
+      min_score <- min(combined)
+      min_indices <- which(abs(combined - min_score) < 1e-9)
+      elim_idx_in_active <- which(active_teams == elim_indices[week])
+      
+      # Penalty if eliminated team not among minimum
+      if (!(elim_idx_in_active %in% min_indices)) {
+        nll <- nll + 1000 * (combined[elim_idx_in_active] - min_score)^2
+      } else if (length(min_indices) > 1) {
+        # Tie-breaker penalty
+        fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+        min_fan <- min(fan_scores_tied)
+        elim_fan <- fan_scores[week, elim_indices[week]]
+        nll <- nll + 100 * max(0, elim_fan - min_fan)^2
+      }
+      
+      active_teams <- setdiff(active_teams, elim_indices[week])
+    }
+    
+    # Regularization for smoothness
+    for (t in 1:n_teams) {
+      if (n_weeks > 1) {
+        diffs <- diff(fan_scores[, t])
+        nll <- nll + 0.1 * sum(diffs^2)
+      }
+    }
+    
+    return(nll)
+  }
+  
+  # Initial guess
+  init_fan <- matrix(50, nrow = n_weeks, ncol = n_teams)
+  
+  # Optimize using optim (fast for moderate problems)
+  result <- optim(
+    par = as.numeric(init_fan),
+    fn = objective_mle,
+    method = "L-BFGS-B",
+    lower = rep(0, n_weeks * n_teams),
+    upper = rep(100, n_weeks * n_teams),
+    control = list(maxit = 1000, trace = 0)
+  )
+  
+  fan_scores_pred <- matrix(result$par, nrow = n_weeks, ncol = n_teams)
+  colnames(fan_scores_pred) <- colnames(judge_scores)
+  
+  return(fan_scores_pred)
+}
+
+# Alternative: Linear programming approach
+library(lpSolve)
+
+fit_score_elimination_lp <- function(judge_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Create LP problem
+  n_vars <- n_weeks * n_teams
+  
+  # Objective: minimize sum of absolute deviations from 50 (centering)
+  obj <- rep(1, n_vars)
+  
+  # Constraints: elimination conditions
+  n_constraints <- n_weeks * (n_teams - 1)  # Each week, eliminated < all others
+  constraint_matrix <- matrix(0, nrow = n_constraints, ncol = n_vars)
+  constraint_dir <- character(n_constraints)
+  constraint_rhs <- numeric(n_constraints)
+  
+  constraint_idx <- 1
+  active_teams <- 1:n_teams
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    elim_team <- elim_indices[week]
+    
+    for (other_team in setdiff(active_teams, elim_team)) {
+      # Constraint: combined(eliminated) <= combined(other)
+      # Which translates to: 0.5*judge_e + 0.5*fan_e <= 0.5*judge_o + 0.5*fan_o
+      # Or: 0.5*fan_e - 0.5*fan_o <= 0.5*judge_o - 0.5*judge_e
+      
+      # Set coefficients for fan scores
+      elim_var_idx <- (week - 1) * n_teams + elim_team
+      other_var_idx <- (week - 1) * n_teams + other_team
+      
+      constraint_matrix[constraint_idx, elim_var_idx] <- 0.5
+      constraint_matrix[constraint_idx, other_var_idx] <- -0.5
+      
+      constraint_dir[constraint_idx] <- "<="
+      constraint_rhs[constraint_idx] <- 0.5 * judge_scores[week, other_team] - 
+                                        0.5 * judge_scores[week, elim_team]
+      
+      constraint_idx <- constraint_idx + 1
+    }
+    
+    active_teams <- setdiff(active_teams, elim_team)
+  }
+  
+  # Remove unused constraints
+  constraint_matrix <- constraint_matrix[1:(constraint_idx-1), , drop = FALSE]
+  constraint_dir <- constraint_dir[1:(constraint_idx-1)]
+  constraint_rhs <- constraint_rhs[1:(constraint_idx-1)]
+  
+  # Solve LP
+  result <- lp(
+    direction = "min",
+    objective.in = obj,
+    const.mat = constraint_matrix,
+    const.dir = constraint_dir,
+    const.rhs = constraint_rhs,
+    all.bin = FALSE
+  )
+  
+  if (result$status == 0) {
+    fan_scores <- matrix(result$solution, nrow = n_weeks, ncol = n_teams)
+    colnames(fan_scores) <- colnames(judge_scores)
+    return(fan_scores)
+  } else {
+    warning("LP solver failed")
+    return(NULL)
+  }
+}
+
+# Fast validation function
+validate_elimination_consistency <- function(judge_scores, fan_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  consistent <- TRUE
+  issues <- character(0)
+  active_teams <- 1:n_teams
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    combined <- 0.5 * judge_scores[week, active_teams] + 
+                0.5 * fan_scores[week, active_teams]
+    
+    min_score <- min(combined)
+    min_indices <- which(abs(combined - min_score) < 1e-9)
+    elim_idx_in_active <- which(active_teams == elim_indices[week])
+    
+    if (!(elim_idx_in_active %in% min_indices)) {
+      consistent <- FALSE
+      issues <- c(issues, 
+                  sprintf("Week %d: Eliminated team not among minimum combined scores", week))
+    } else if (length(min_indices) > 1) {
+      # Check tie-breaker
+      fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+      min_fan <- min(fan_scores_tied)
+      elim_fan <- fan_scores[week, elim_indices[week]]
+      
+      if (abs(elim_fan - min_fan) > 1e-9) {
+        consistent <- FALSE
+        issues <- c(issues,
+                    sprintf("Week %d: Eliminated team doesn't have minimum fan score among ties", week))
+      }
+    }
+    
+    active_teams <- setdiff(active_teams, elim_indices[week])
+  }
+  
+  return(list(consistent = consistent, issues = issues))
+}
+
+# Benchmark and test
+test_score_scenario_fast <- function() {
+  set.seed(123)
+  
+  # Time the data generation
+  cat("Generating example data...\n")
+  system.time({
+    data <- generate_example_data_optimized(n_weeks = 6, n_teams = 8)
+  })
+  
+  cat("\nTesting NLopt (fast version)...\n")
+  system.time({
+    fan_nlopt <- fit_score_elimination_nlopt_fast(
+      data$judge_scores, 
+      data$eliminations,
+      data$final_ranks
+    )
+  })
+  
+  cat("\nFirst 2 weeks of predicted scores:\n")
+  print(fan_nlopt[1:2, ])
+  
+  # Validate consistency
+  validation <- validate_elimination_consistency(
+    data$judge_scores, fan_nlopt, data$eliminations
+  )
+  cat("\nConsistency check (NLopt):", 
+      ifelse(validation$consistent, "PASS", "FAIL"), "\n")
+  
+  # Test MLE approach
+  cat("\nTesting Maximum Likelihood Estimation...\n")
+  system.time({
+    fan_mle <- fit_score_elimination_mle(data$judge_scores, data$eliminations)
+  })
+  
+  cat("\nFirst 2 weeks of MLE predicted scores:\n")
+  print(fan_mle[1:2, ])
+  
+  # Validate MLE consistency
+  validation_mle <- validate_elimination_consistency(
+    data$judge_scores, fan_mle, data$eliminations
+  )
+  cat("\nConsistency check (MLE):", 
+      ifelse(validation_mle$consistent, "PASS", "FAIL"), "\n")
+  
+  # Test LP approach
+  cat("\nTesting Linear Programming...\n")
+  system.time({
+    fan_lp <- fit_score_elimination_lp(data$judge_scores, data$eliminations)
+  })
+  
+  if (!is.null(fan_lp)) {
+    cat("\nFirst 2 weeks of LP predicted scores:\n")
+    print(fan_lp[1:2, ])
+    
+    validation_lp <- validate_elimination_consistency(
+      data$judge_scores, fan_lp, data$eliminations
+    )
+    cat("\nConsistency check (LP):", 
+        ifelse(validation_lp$consistent, "PASS", "FAIL"), "\n")
+  }
+  
+  # Compare with true fan scores
+  cat("\nTrue fan scores (first 2 weeks):\n")
+  print(data$fan_scores[1:2, ])
+  
+  # Calculate RMSE
+  if (!is.null(fan_lp)) {
+    rmse_nlopt <- sqrt(mean((fan_nlopt - data$fan_scores)^2, na.rm = TRUE))
+    rmse_mle <- sqrt(mean((fan_mle - data$fan_scores)^2, na.rm = TRUE))
+    rmse_lp <- sqrt(mean((fan_lp - data$fan_scores)^2, na.rm = TRUE))
+    
+    cat("\nRMSE compared to true fan scores:\n")
+    cat("NLopt:", round(rmse_nlopt, 2), "\n")
+    cat("MLE:", round(rmse_mle, 2), "\n")
+    cat("LP:", round(rmse_lp, 2), "\n")
+  }
+  
+  return(list(
+    data = data, 
+    predictions_nlopt = fan_nlopt,
+    predictions_mle = fan_mle,
+    predictions_lp = fan_lp
+  ))
+}
+
+# Fast helper functions
+fast_rank <- function(x) {
+  # Fast ranking function
+  sorted <- sort(x, decreasing = TRUE, index.return = TRUE)
+  ranks <- integer(length(x))
+  current_rank <- 1
+  
+  for (i in 1:length(sorted$x)) {
+    if (i > 1 && sorted$x[i] != sorted$x[i-1]) {
+      current_rank <- i
+    }
+    ranks[sorted$ix[i]] <- current_rank
+  }
+  
+  return(ranks)
+}
+
+# Fast matrix operations
+fast_matrix_diff <- function(mat) {
+  # Fast row-wise differences
+  n <- nrow(mat)
+  if (n < 2) return(matrix(0, 0, ncol(mat)))
+  
+  result <- mat[2:n, , drop = FALSE] - mat[1:(n-1), , drop = FALSE]
+  return(result)
+}
+
+# Run the test
+result <- test_score_scenario_fast()
+
+```
+
+
+```{r}
+library(data.table)
+library(Rcpp)
+library(RcppArmadillo)
+
+# Read data - faster with data.table
+df <- fread("/mnt/data/problem_c_team_week.csv")
+
+# Preprocessing - much faster with data.table
+dat <- df[week_number <= week_eliminated & 
+          !is.na(JS_weekly_percentage_points) & 
+          !is.na(JS_weekly_rank)]
+
+# Generate example data - optimized
+generate_example_data_optimized <- function(n_weeks = 8, n_teams = 10) {
+  judge_scores <- matrix(runif(n_weeks * n_teams, 50, 100), 
+                         nrow = n_weeks, ncol = n_teams)
+  fan_scores <- matrix(runif(n_weeks * n_teams, 0, 100), 
+                       nrow = n_weeks, ncol = n_teams)
+  colnames(judge_scores) <- colnames(fan_scores) <- paste0("Team", 1:n_teams)
+  
+  # Vectorized elimination simulation
+  active_teams <- 1:n_teams
+  eliminations <- character(n_weeks)
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    combined <- 0.5 * judge_scores[week, active_teams] + 
+                0.5 * fan_scores[week, active_teams]
+    
+    min_score <- min(combined)
+    candidates <- which(abs(combined - min_score) < 1e-9)
+    
+    if (length(candidates) > 1) {
+      fan_scores_candidates <- fan_scores[week, active_teams[candidates]]
+      eliminated_idx <- candidates[which.min(fan_scores_candidates)]
+    } else {
+      eliminated_idx <- candidates
+    }
+    
+    eliminations[week] <- colnames(judge_scores)[active_teams[eliminated_idx]]
+    active_teams <- active_teams[-eliminated_idx]
+  }
+  
+  # Fast final rank calculation
+  final_combined <- 0.5 * judge_scores[n_weeks, ] + 0.5 * fan_scores[n_weeks, ]
+  final_ranks <- rank(-final_combined, ties.method = "min", na.last = "keep")
+  
+  return(list(
+    judge_scores = judge_scores,
+    fan_scores = fan_scores,
+    eliminations = eliminations,
+    final_ranks = final_ranks
+  ))
+}
+
+# C++ function for constraint evaluation (dramatically faster)
+Rcpp::cppFunction('
+NumericMatrix fast_constraint_eval(const NumericMatrix& judge_scores,
+                                   const NumericVector& fan_scores_flat,
+                                   const IntegerVector& elim_indices,
+                                   const IntegerVector& n_active_per_week) {
+  int n_weeks = judge_scores.nrow();
+  int n_teams = judge_scores.ncol();
+  
+  // Reshape fan scores
+  NumericMatrix fan_scores(n_weeks, n_teams);
+  for (int i = 0; i < n_weeks * n_teams; i++) {
+    fan_scores[i] = fan_scores_flat[i];
+  }
+  
+  NumericMatrix constraints(n_weeks, 2); // Two constraints per week
+  
+  // Track active teams
+  IntegerVector eliminated(n_teams, 0);
+  
+  for (int w = 0; w < n_weeks; w++) {
+    int n_active = n_active_per_week[w];
+    if (n_active <= 1) continue;
+    
+    // Collect active teams
+    IntegerVector active(n_active);
+    int idx = 0;
+    for (int t = 0; t < n_teams; t++) {
+      if (eliminated[t] == 0) {
+        active[idx++] = t;
+      }
+    }
+    
+    int elim_idx = elim_indices[w] - 1; // Convert to 0-based
+    
+    // Calculate combined scores for active teams
+    NumericVector combined(n_active);
+    NumericVector fan_active(n_active);
+    
+    for (int i = 0; i < n_active; i++) {
+      int t = active[i];
+      combined[i] = 0.5 * judge_scores(w, t) + 0.5 * fan_scores(w, t);
+      fan_active[i] = fan_scores(w, t);
+    }
+    
+    // Find which position eliminated team has in active list
+    int elim_in_active = -1;
+    for (int i = 0; i < n_active; i++) {
+      if (active[i] == elim_idx) {
+        elim_in_active = i;
+        break;
+      }
+    }
+    
+    if (elim_in_active >= 0) {
+      // Constraint 1: eliminated should have minimum combined score
+      double min_combined = 1e9;
+      for (int i = 0; i < n_active; i++) {
+        if (combined[i] < min_combined) {
+          min_combined = combined[i];
+        }
+      }
+      constraints(w, 0) = combined[elim_in_active] - min_combined;
+      
+      // Constraint 2: tie-breaker (if tied, should have minimum fan score)
+      // Find teams with minimum combined score
+      int tie_count = 0;
+      double min_fan_tie = 1e9;
+      
+      for (int i = 0; i < n_active; i++) {
+        if (fabs(combined[i] - min_combined) < 1e-6) {
+          tie_count++;
+          if (fan_active[i] < min_fan_tie) {
+            min_fan_tie = fan_active[i];
+          }
+        }
+      }
+      
+      if (tie_count > 1) {
+        constraints(w, 1) = fan_active[elim_in_active] - min_fan_tie;
+      }
+    }
+    
+    // Mark as eliminated for next week
+    eliminated[elim_idx] = 1;
+  }
+  
+  return constraints;
+}', depends = "Rcpp")
+
+# Optimized NLopt version
+fit_score_elimination_nlopt_fast <- function(judge_scores, eliminations, final_ranks = NULL) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  
+  # Pre-compute active teams per week
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  active_per_week <- integer(n_weeks)
+  eliminated <- logical(n_teams)
+  
+  for (week in 1:n_weeks) {
+    if (week == 1) {
+      active_per_week[week] <- n_teams
+    } else {
+      eliminated[elim_indices[week-1]] <- TRUE
+      active_per_week[week] <- sum(!eliminated)
+    }
+  }
+  
+  # Fast objective function with vectorization
+  objective_fast <- function(fan_scores_flat) {
+    fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+    
+    # Vectorized penalty calculation
+    penalty <- 0
+    if (n_weeks > 1) {
+      for (t in 1:n_teams) {
+        diffs <- diff(fan_scores[, t])
+        penalty <- penalty + sum(diffs * diffs)
+      }
+    }
+    
+    return(penalty)
+  }
+  
+  # Use pre-compiled C++ for constraints
+  constraint_fast <- function(fan_scores_flat) {
+    constraints_mat <- fast_constraint_eval(judge_scores, fan_scores_flat, 
+                                           elim_indices, active_per_week)
+    # Flatten constraints
+    constraints_vec <- as.numeric(constraints_mat)
+    
+    # Add final ranking constraint if provided
+    if (!is.null(final_ranks)) {
+      fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+      final_combined <- 0.5 * judge_scores[n_weeks, ] + 0.5 * fan_scores[n_weeks, ]
+      pred_ranks <- rank(-final_combined, ties.method = "min")
+      rank_penalty <- sum((pred_ranks - final_ranks)^2)
+      constraints_vec <- c(constraints_vec, rank_penalty)
+    }
+    
+    return(constraints_vec)
+  }
+  
+  # Better initialization using heuristic
+  init_fan <- matrix(50, nrow = n_weeks, ncol = n_teams) + 
+              matrix(rnorm(n_weeks * n_teams, 0, 10), nrow = n_weeks, ncol = n_teams)
+  init_fan[init_fan < 0] <- 0
+  init_fan[init_fan > 100] <- 100
+  
+  # Faster optimization algorithm
+  opts <- list(
+    "algorithm" = "NLOPT_LN_COBYLA",  # Better for constrained problems
+    "xtol_rel" = 1.0e-6,
+    "maxeval" = 5000,
+    "print_level" = 0
+  )
+  
+  # Use gradients for faster convergence
+  result <- nloptr::nloptr(
+    x0 = as.numeric(init_fan),
+    eval_f = objective_fast,
+    lb = rep(0, n_weeks * n_teams),
+    ub = rep(100, n_weeks * n_teams),
+    eval_g_ineq = constraint_fast,
+    opts = opts
+  )
+  
+  fan_scores_pred <- matrix(result$solution, nrow = n_weeks, ncol = n_teams)
+  colnames(fan_scores_pred) <- colnames(judge_scores)
+  
+  return(fan_scores_pred)
+}
+
+# Alternative: Bayesian approach using MCMC without rstanarm
+fit_score_elimination_bayesian_mcmc <- function(judge_scores, eliminations, 
+                                               n_iter = 5000, n_burn = 1000) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  
+  # Pre-compute elimination indices
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Simple Metropolis-Hastings sampler
+  mcmc_sampler <- function(n_iter = 5000, n_burn = 1000) {
+    # Initialize parameters
+    fan_scores <- matrix(50, nrow = n_weeks, ncol = n_teams)
+    colnames(fan_scores) <- colnames(judge_scores)
+    
+    # Store samples
+    samples <- array(0, dim = c(n_iter, n_weeks, n_teams))
+    acceptance_rate <- 0
+    
+    # MCMC loop
+    for (iter in 1:(n_iter + n_burn)) {
+      # Propose new fan scores
+      fan_scores_prop <- fan_scores + matrix(rnorm(n_weeks * n_teams, 0, 5), 
+                                             nrow = n_weeks, ncol = n_teams)
+      fan_scores_prop[fan_scores_prop < 0] <- 0
+      fan_scores_prop[fan_scores_prop > 100] <- 100
+      
+      # Calculate log-likelihood ratio
+      ll_current <- calculate_log_likelihood(judge_scores, fan_scores, elim_indices)
+      ll_prop <- calculate_log_likelihood(judge_scores, fan_scores_prop, elim_indices)
+      
+      # Accept/reject
+      log_alpha <- ll_prop - ll_current
+      if (log(runif(1)) < log_alpha) {
+        fan_scores <- fan_scores_prop
+        if (iter > n_burn) acceptance_rate <- acceptance_rate + 1
+      }
+      
+      # Store sample after burn-in
+      if (iter > n_burn) {
+        samples[iter - n_burn, , ] <- fan_scores
+      }
+    }
+    
+    acceptance_rate <- acceptance_rate / n_iter
+    
+    # Calculate posterior mean
+    fan_scores_mean <- apply(samples, c(2, 3), mean)
+    colnames(fan_scores_mean) <- colnames(judge_scores)
+    
+    return(list(
+      fan_scores = fan_scores_mean,
+      samples = samples,
+      acceptance_rate = acceptance_rate
+    ))
+  }
+  
+  # Helper function to calculate log-likelihood
+  calculate_log_likelihood <- function(judge_scores, fan_scores, elim_indices) {
+    n_weeks <- nrow(judge_scores)
+    n_teams <- ncol(judge_scores)
+    ll <- 0
+    
+    # Track active teams
+    active_teams <- 1:n_teams
+    
+    for (week in 1:n_weeks) {
+      if (length(active_teams) <= 1) break
+      
+      # Calculate combined scores
+      combined <- 0.5 * judge_scores[week, active_teams] + 
+                  0.5 * fan_scores[week, active_teams]
+      
+      # Find minimum combined score
+      min_score <- min(combined)
+      min_indices <- which(abs(combined - min_score) < 1e-9)
+      
+      # Find eliminated team index in active list
+      elim_idx_in_active <- which(active_teams == elim_indices[week])
+      
+      # Penalty if eliminated team not among minimum
+      if (!(elim_idx_in_active %in% min_indices)) {
+        ll <- ll - 1000  # Large penalty
+      } else {
+        # If tied, check fan score tie-breaker
+        if (length(min_indices) > 1) {
+          fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+          min_fan <- min(fan_scores_tied)
+          
+          # Penalty if eliminated team doesn't have minimum fan score among ties
+          if (fan_scores[week, elim_indices[week]] > min_fan + 1e-9) {
+            ll <- ll - 100
+          }
+        }
+      }
+      
+      # Update active teams
+      active_teams <- setdiff(active_teams, elim_indices[week])
+    }
+    
+    # Add regularization penalty for smoothness
+    for (t in 1:n_teams) {
+      if (n_weeks > 1) {
+        diffs <- diff(fan_scores[, t])
+        ll <- ll - 0.1 * sum(diffs^2)  # Penalty for large changes
+      }
+    }
+    
+    return(ll)
+  }
+  
+  # Run MCMC
+  result <- mcmc_sampler(n_iter, n_burn)
+  return(result)
+}
+
+# Alternative: Maximum Likelihood Estimation
+fit_score_elimination_mle <- function(judge_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Objective function for optimization
+  objective_mle <- function(fan_scores_flat) {
+    fan_scores <- matrix(fan_scores_flat, nrow = n_weeks, ncol = n_teams)
+    
+    # Calculate negative log-likelihood
+    nll <- 0
+    active_teams <- 1:n_teams
+    
+    for (week in 1:n_weeks) {
+      if (length(active_teams) <= 1) break
+      
+      combined <- 0.5 * judge_scores[week, active_teams] + 
+                  0.5 * fan_scores[week, active_teams]
+      
+      min_score <- min(combined)
+      min_indices <- which(abs(combined - min_score) < 1e-9)
+      elim_idx_in_active <- which(active_teams == elim_indices[week])
+      
+      # Penalty if eliminated team not among minimum
+      if (!(elim_idx_in_active %in% min_indices)) {
+        nll <- nll + 1000 * (combined[elim_idx_in_active] - min_score)^2
+      } else if (length(min_indices) > 1) {
+        # Tie-breaker penalty
+        fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+        min_fan <- min(fan_scores_tied)
+        elim_fan <- fan_scores[week, elim_indices[week]]
+        nll <- nll + 100 * max(0, elim_fan - min_fan)^2
+      }
+      
+      active_teams <- setdiff(active_teams, elim_indices[week])
+    }
+    
+    # Regularization for smoothness
+    for (t in 1:n_teams) {
+      if (n_weeks > 1) {
+        diffs <- diff(fan_scores[, t])
+        nll <- nll + 0.1 * sum(diffs^2)
+      }
+    }
+    
+    return(nll)
+  }
+  
+  # Initial guess
+  init_fan <- matrix(50, nrow = n_weeks, ncol = n_teams)
+  
+  # Optimize using optim (fast for moderate problems)
+  result <- optim(
+    par = as.numeric(init_fan),
+    fn = objective_mle,
+    method = "L-BFGS-B",
+    lower = rep(0, n_weeks * n_teams),
+    upper = rep(100, n_weeks * n_teams),
+    control = list(maxit = 1000, trace = 0)
+  )
+  
+  fan_scores_pred <- matrix(result$par, nrow = n_weeks, ncol = n_teams)
+  colnames(fan_scores_pred) <- colnames(judge_scores)
+  
+  return(fan_scores_pred)
+}
+
+# Alternative: Linear programming approach
+library(lpSolve)
+
+fit_score_elimination_lp <- function(judge_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  # Create LP problem
+  n_vars <- n_weeks * n_teams
+  
+  # Objective: minimize sum of absolute deviations from 50 (centering)
+  obj <- rep(1, n_vars)
+  
+  # Constraints: elimination conditions
+  n_constraints <- n_weeks * (n_teams - 1)  # Each week, eliminated < all others
+  constraint_matrix <- matrix(0, nrow = n_constraints, ncol = n_vars)
+  constraint_dir <- character(n_constraints)
+  constraint_rhs <- numeric(n_constraints)
+  
+  constraint_idx <- 1
+  active_teams <- 1:n_teams
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    elim_team <- elim_indices[week]
+    
+    for (other_team in setdiff(active_teams, elim_team)) {
+      # Constraint: combined(eliminated) <= combined(other)
+      # Which translates to: 0.5*judge_e + 0.5*fan_e <= 0.5*judge_o + 0.5*fan_o
+      # Or: 0.5*fan_e - 0.5*fan_o <= 0.5*judge_o - 0.5*judge_e
+      
+      # Set coefficients for fan scores
+      elim_var_idx <- (week - 1) * n_teams + elim_team
+      other_var_idx <- (week - 1) * n_teams + other_team
+      
+      constraint_matrix[constraint_idx, elim_var_idx] <- 0.5
+      constraint_matrix[constraint_idx, other_var_idx] <- -0.5
+      
+      constraint_dir[constraint_idx] <- "<="
+      constraint_rhs[constraint_idx] <- 0.5 * judge_scores[week, other_team] - 
+                                        0.5 * judge_scores[week, elim_team]
+      
+      constraint_idx <- constraint_idx + 1
+    }
+    
+    active_teams <- setdiff(active_teams, elim_team)
+  }
+  
+  # Remove unused constraints
+  constraint_matrix <- constraint_matrix[1:(constraint_idx-1), , drop = FALSE]
+  constraint_dir <- constraint_dir[1:(constraint_idx-1)]
+  constraint_rhs <- constraint_rhs[1:(constraint_idx-1)]
+  
+  # Solve LP
+  result <- lp(
+    direction = "min",
+    objective.in = obj,
+    const.mat = constraint_matrix,
+    const.dir = constraint_dir,
+    const.rhs = constraint_rhs,
+    all.bin = FALSE
+  )
+  
+  if (result$status == 0) {
+    fan_scores <- matrix(result$solution, nrow = n_weeks, ncol = n_teams)
+    colnames(fan_scores) <- colnames(judge_scores)
+    return(fan_scores)
+  } else {
+    warning("LP solver failed")
+    return(NULL)
+  }
+}
+
+# Fast validation function
+validate_elimination_consistency <- function(judge_scores, fan_scores, eliminations) {
+  n_weeks <- nrow(judge_scores)
+  n_teams <- ncol(judge_scores)
+  elim_indices <- match(eliminations, colnames(judge_scores))
+  
+  consistent <- TRUE
+  issues <- character(0)
+  active_teams <- 1:n_teams
+  
+  for (week in 1:n_weeks) {
+    if (length(active_teams) <= 1) break
+    
+    combined <- 0.5 * judge_scores[week, active_teams] + 
+                0.5 * fan_scores[week, active_teams]
+    
+    min_score <- min(combined)
+    min_indices <- which(abs(combined - min_score) < 1e-9)
+    elim_idx_in_active <- which(active_teams == elim_indices[week])
+    
+    if (!(elim_idx_in_active %in% min_indices)) {
+      consistent <- FALSE
+      issues <- c(issues, 
+                  sprintf("Week %d: Eliminated team not among minimum combined scores", week))
+    } else if (length(min_indices) > 1) {
+      # Check tie-breaker
+      fan_scores_tied <- fan_scores[week, active_teams[min_indices]]
+      min_fan <- min(fan_scores_tied)
+      elim_fan <- fan_scores[week, elim_indices[week]]
+      
+      if (abs(elim_fan - min_fan) > 1e-9) {
+        consistent <- FALSE
+        issues <- c(issues,
+                    sprintf("Week %d: Eliminated team doesn't have minimum fan score among ties", week))
+      }
+    }
+    
+    active_teams <- setdiff(active_teams, elim_indices[week])
+  }
+  
+  return(list(consistent = consistent, issues = issues))
+}
+
+# Benchmark and test
+test_score_scenario_fast <- function() {
+  set.seed(123)
+  
+  # Time the data generation
+  cat("Generating example data...\n")
+  system.time({
+    data <- generate_example_data_optimized(n_weeks = 6, n_teams = 8)
+  })
+  
+  cat("\nTesting NLopt (fast version)...\n")
+  system.time({
+    fan_nlopt <- fit_score_elimination_nlopt_fast(
+      data$judge_scores, 
+      data$eliminations,
+      data$final_ranks
+    )
+  })
+  
+  cat("\nFirst 2 weeks of predicted scores:\n")
+  print(fan_nlopt[1:2, ])
+  
+  # Validate consistency
+  validation <- validate_elimination_consistency(
+    data$judge_scores, fan_nlopt, data$eliminations
+  )
+  cat("\nConsistency check (NLopt):", 
+      ifelse(validation$consistent, "PASS", "FAIL"), "\n")
+  
+  # Test MLE approach
+  cat("\nTesting Maximum Likelihood Estimation...\n")
+  system.time({
+    fan_mle <- fit_score_elimination_mle(data$judge_scores, data$eliminations)
+  })
+  
+  cat("\nFirst 2 weeks of MLE predicted scores:\n")
+  print(fan_mle[1:2, ])
+  
+  # Validate MLE consistency
+  validation_mle <- validate_elimination_consistency(
+    data$judge_scores, fan_mle, data$eliminations
+  )
+  cat("\nConsistency check (MLE):", 
+      ifelse(validation_mle$consistent, "PASS", "FAIL"), "\n")
+  
+  # Test LP approach
+  cat("\nTesting Linear Programming...\n")
+  system.time({
+    fan_lp <- fit_score_elimination_lp(data$judge_scores, data$eliminations)
+  })
+  
+  if (!is.null(fan_lp)) {
+    cat("\nFirst 2 weeks of LP predicted scores:\n")
+    print(fan_lp[1:2, ])
+    
+    validation_lp <- validate_elimination_consistency(
+      data$judge_scores, fan_lp, data$eliminations
+    )
+    cat("\nConsistency check (LP):", 
+        ifelse(validation_lp$consistent, "PASS", "FAIL"), "\n")
+  }
+  
+  # Compare with true fan scores
+  cat("\nTrue fan scores (first 2 weeks):\n")
+  print(data$fan_scores[1:2, ])
+  
+  # Calculate RMSE
+  if (!is.null(fan_lp)) {
+    rmse_nlopt <- sqrt(mean((fan_nlopt - data$fan_scores)^2, na.rm = TRUE))
+    rmse_mle <- sqrt(mean((fan_mle - data$fan_scores)^2, na.rm = TRUE))
+    rmse_lp <- sqrt(mean((fan_lp - data$fan_scores)^2, na.rm = TRUE))
+    
+    cat("\nRMSE compared to true fan scores:\n")
+    cat("NLopt:", round(rmse_nlopt, 2), "\n")
+    cat("MLE:", round(rmse_mle, 2), "\n")
+    cat("LP:", round(rmse_lp, 2), "\n")
+  }
+  
+  return(list(
+    data = data, 
+    predictions_nlopt = fan_nlopt,
+    predictions_mle = fan_mle,
+    predictions_lp = fan_lp
+  ))
+}
+
+# Fast helper functions
+fast_rank <- function(x) {
+  # Fast ranking function
+  sorted <- sort(x, decreasing = TRUE, index.return = TRUE)
+  ranks <- integer(length(x))
+  current_rank <- 1
+  
+  for (i in 1:length(sorted$x)) {
+    if (i > 1 && sorted$x[i] != sorted$x[i-1]) {
+      current_rank <- i
+    }
+    ranks[sorted$ix[i]] <- current_rank
+  }
+  
+  return(ranks)
+}
+
+# Fast matrix operations
+fast_matrix_diff <- function(mat) {
+  # Fast row-wise differences
+  n <- nrow(mat)
+  if (n < 2) return(matrix(0, 0, ncol(mat)))
+  
+  result <- mat[2:n, , drop = FALSE] - mat[1:(n-1), , drop = FALSE]
+  return(result)
+}
+
+# Run the test
+result <- test_score_scenario_fast()
+```
+
